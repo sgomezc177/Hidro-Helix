@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Theme Setup
   initTheme();
 
+  // Initialize dynamic dates
+  initDynamicDates();
+
   // Initialize Simulation Engine
   const sim = new HidroHelixSimulation();
 
@@ -65,6 +68,27 @@ function initTheme() {
         if (moonIcon) moonIcon.classList.remove('hidden');
       }
     });
+  }
+}
+
+/**
+ * Dynamic Dates and Copyright Year Setup
+ */
+function initDynamicDates() {
+  const docDateEl = document.getElementById('doc-date');
+  if (docDateEl) {
+    const options = { day: 'numeric', month: 'long', year: 'numeric' };
+    const today = new Date();
+    let formattedDate = today.toLocaleDateString('es-ES', options);
+    if (formattedDate) {
+      formattedDate = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+    }
+    docDateEl.textContent = formattedDate;
+  }
+
+  const currentYearEl = document.getElementById('current-year');
+  if (currentYearEl) {
+    currentYearEl.textContent = new Date().getFullYear();
   }
 }
 
