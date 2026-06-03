@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.5);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(51, 65, 85, 0.8);
+}
+
+/* Glassmorphism Styles (Agro/Earthy Theme) */
+.glass-panel {
+  background: rgba(250, 248, 244, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 203, 187, 0.6);
+}
+
+.dark .glass-panel {
+  background: rgba(1, 30, 23, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* University Logo Inversion for Light/Dark mode */
+.univ-logo {
+  filter: invert(1);
+  transition: filter 0.3s ease;
+}
+
+.dark .univ-logo {
+  filter: invert(0);
+}
+
+
+/* Keyframes & Animations */
+
+/* Rotating Screw Animation */
+@keyframes screw-rotate {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(40px); /* Matches helix repeating pattern height */
+  }
+}
+
+.animate-screw {
+  animation: screw-rotate 1s linear infinite;
+}
+
+.animate-screw-paused {
+  animation-play-state: paused !important;
+}
+
+/* Water Flow along SVG paths */
+@keyframes water-flow {
+  0% {
+    stroke-dashoffset: 80;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-water {
+  stroke-dasharray: 10, 5;
+  animation: water-flow 2s linear infinite;
+}
+
+.animate-water-fast {
+  stroke-dasharray: 6, 3;
+  animation: water-flow 1s linear infinite;
+}
+
+.animate-water-paused {
+  animation-play-state: paused !important;
+  stroke-dasharray: none;
+}
+
+/* UV Light pulse */
+@keyframes uv-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    filter: drop-shadow(0 0 2px rgba(168, 85, 247, 0.4));
+  }
+  50% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.9));
+  }
+}
+
+.animate-uv {
+  animation: uv-pulse 2s ease-in-out infinite;
+}
+
+/* Circuit current flow glow */
+@keyframes current-flow {
+  0% {
+    stroke-dashoffset: 40;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-current {
+  stroke-dasharray: 8, 4;
+  animation: current-flow 1.5s linear infinite;
+}
+
+/* LED pulse states */
+@keyframes led-blink-red {
+  0%, 100% {
+    opacity: 0.4;
+    filter: drop-shadow(0 0 1px rgba(239, 68, 68, 0.5));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.9));
+  }
+}
+
+.animate-led-red {
+  animation: led-blink-red 1s infinite;
+}
+
+@keyframes led-blink-green {
+  0%, 100% {
+    opacity: 0.4;
+    filter: drop-shadow(0 0 1px rgba(34, 197, 94, 0.5));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.9));
+  }
+}
+
+.animate-led-green {
+  animation: led-blink-green 1.5s infinite;
+}
+
+/* Floating animation for subtle background blobs */
+@keyframes float-blob {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+.animate-float-1 {
+  animation: float-blob 20s infinite ease-in-out;
+}
+.animate-float-2 {
+  animation: float-blob 25s infinite ease-in-out 2s;
+}
+.animate-float-3 {
+  animation: float-blob 18s infinite ease-in-out 4s;
+}
+
+/* Wave animation for water tanks */
+@keyframes wave-move {
+  0% {
+    transform: translateX(0) translateZ(0) scaleY(1);
+  }
+  50% {
+    transform: translateX(-25%) translateZ(0) scaleY(0.9);
+  }
+  100% {
+    transform: translateX(-50%) translateZ(0) scaleY(1);
+  }
+}
+
+.wave-animation {
+  animation: wave-move 8s linear infinite;
+  transform-origin: center bottom;
+}

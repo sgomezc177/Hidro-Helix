@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Hidro Helix - Potabilización Análoga Modular</title>
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#16a34a',
+              600: '#15803d',
+              700: '#166534',
+            },
+            earth: {
+              50: '#fff8f2',
+              100: '#fdf0e2',
+              500: '#d97706',
+              600: '#b45309',
+              700: '#78350f',
+            },
+            jungle: {
+              900: '#04241c',
+              950: '#011913',
+            }
+          },
+          fontFamily: {
+            sans: ['Outfit', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo_hidrohelix.svg">
+</head>
+<body class="bg-[#fdfcf9] text-[#2c1f1c] dark:bg-[#021a14] dark:text-[#e6f0ed] min-h-screen transition-colors duration-300 relative overflow-x-hidden">
+
+  <!-- Background Decorative Glowing Blobs (Glassmorphism effect - Earthy Tones) -->
+  <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-500/10 dark:bg-emerald-500/5 blur-[120px] pointer-events-none animate-float-1 z-0"></div>
+  <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-amber-500/10 dark:bg-amber-500/5 blur-[150px] pointer-events-none animate-float-2 z-0"></div>
+  <div class="absolute top-[40%] right-[20%] w-[400px] h-[400px] rounded-full bg-orange-500/10 dark:bg-orange-500/5 blur-[100px] pointer-events-none animate-float-3 z-0"></div>
+
+  <!-- BACKGROUND BOTANICAL LEAF WATERMARKS (ECO & NATURAL AESTHETIC) -->
+  <!-- Top-Right Palm Frond Leaf -->
+  <div class="absolute top-[4%] right-[-8%] w-[480px] h-[480px] opacity-[0.035] dark:opacity-[0.025] text-emerald-700 dark:text-emerald-400 pointer-events-none z-0 select-none transform rotate-[25deg] transition-opacity duration-300">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+      <path d="M10,90 Q40,60 90,10" />
+      <path d="M25,75 Q5,55 5,45 Q15,62 33,67" fill="currentColor" fill-opacity="0.1" />
+      <path d="M35,65 Q10,40 12,30 Q25,50 43,57" fill="currentColor" fill-opacity="0.1" />
+      <path d="M45,55 Q20,25 25,15 Q38,38 53,47" fill="currentColor" fill-opacity="0.1" />
+      <path d="M55,45 Q35,15 42,8 Q50,28 63,37" fill="currentColor" fill-opacity="0.1" />
+      <path d="M65,35 Q50,8 58,2 Q65,18 73,27" fill="currentColor" fill-opacity="0.1" />
+      <path d="M75,25 Q65,4 72,1 Q75,12 81,18" fill="currentColor" fill-opacity="0.1" />
+      <path d="M25,75 Q45,85 55,85 Q40,78 33,67" fill="currentColor" fill-opacity="0.1" />
+      <path d="M35,65 Q60,70 70,68 Q52,62 43,57" fill="currentColor" fill-opacity="0.1" />
+      <path d="M45,55 Q75,55 85,50 Q65,48 53,47" fill="currentColor" fill-opacity="0.1" />
+      <path d="M55,45 Q85,40 92,32 Q75,38 63,37" fill="currentColor" fill-opacity="0.1" />
+      <path d="M65,35 Q92,25 98,18 Q82,28 73,27" fill="currentColor" fill-opacity="0.1" />
+    </svg>
+  </div>
+
+  <!-- Middle-Left Botanical Leaf Branch -->
+  <div class="absolute top-[32%] left-[-10%] w-[450px] h-[450px] opacity-[0.035] dark:opacity-[0.025] text-emerald-700 dark:text-emerald-400 pointer-events-none z-0 select-none transform rotate-[-45deg] transition-opacity duration-300">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+      <path d="M50,95 C45,65 48,35 55,5" />
+      <path d="M49,80 C35,78 20,68 15,55 C22,57 33,65 47,72" fill="currentColor" fill-opacity="0.08" />
+      <path d="M48,63 C30,60 14,48 10,32 C18,36 29,45 46,55" fill="currentColor" fill-opacity="0.08" />
+      <path d="M49,46 C32,40 18,28 15,12 C22,17 31,27 48,38" fill="currentColor" fill-opacity="0.08" />
+      <path d="M51,29 C38,22 28,12 25,2 C30,5 38,13 50,22" fill="currentColor" fill-opacity="0.08" />
+      <path d="M51,80 C65,78 80,68 85,55 C78,57 67,65 53,72" fill="currentColor" fill-opacity="0.08" />
+      <path d="M52,63 C70,60 86,48 90,32 C82,36 71,45 54,55" fill="currentColor" fill-opacity="0.08" />
+      <path d="M51,46 C68,40 82,28 85,12 C78,17 69,27 52,38" fill="currentColor" fill-opacity="0.08" />
+      <path d="M51,29 C64,22 74,12 77,2 C72,5 64,13 50,22" fill="currentColor" fill-opacity="0.08" />
+    </svg>
+  </div>
+
+  <!-- Bottom-Right Palm Frond Leaf -->
+  <div class="absolute bottom-[5%] right-[-10%] w-[500px] h-[500px] opacity-[0.03] dark:opacity-[0.02] text-emerald-700 dark:text-emerald-400 pointer-events-none z-0 select-none transform rotate-[-85deg] transition-opacity duration-300">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+      <path d="M10,90 Q40,60 90,10" />
+      <path d="M25,75 Q5,55 5,45 Q15,62 33,67" fill="currentColor" fill-opacity="0.1" />
+      <path d="M35,65 Q10,40 12,30 Q25,50 43,57" fill="currentColor" fill-opacity="0.1" />
+      <path d="M45,55 Q20,25 25,15 Q38,38 53,47" fill="currentColor" fill-opacity="0.1" />
+      <path d="M55,45 Q35,15 42,8 Q50,28 63,37" fill="currentColor" fill-opacity="0.1" />
+      <path d="M65,35 Q50,8 58,2 Q65,18 73,27" fill="currentColor" fill-opacity="0.1" />
+      <path d="M75,25 Q65,4 72,1 Q75,12 81,18" fill="currentColor" fill-opacity="0.1" />
+      <path d="M25,75 Q45,85 55,85 Q40,78 33,67" fill="currentColor" fill-opacity="0.1" />
+      <path d="M35,65 Q60,70 70,68 Q52,62 43,57" fill="currentColor" fill-opacity="0.1" />
+      <path d="M45,55 Q75,55 85,50 Q65,48 53,47" fill="currentColor" fill-opacity="0.1" />
+      <path d="M55,45 Q85,40 92,32 Q75,38 63,37" fill="currentColor" fill-opacity="0.1" />
+      <path d="M65,35 Q92,25 98,18 Q82,28 73,27" fill="currentColor" fill-opacity="0.1" />
+    </svg>
+  </div>
+
+  <!-- Top Safety Alarm Banner (Sensor Triggered) -->
+  <div id="full-safety-alert" class="hidden bg-rose-600 text-white font-medium text-center py-2 px-4 shadow-lg sticky top-0 z-50 flex items-center justify-center gap-2 animate-bounce">
+    <i class="fa-solid fa-triangle-exclamation text-lg animate-pulse"></i>
+    <span><strong>SISTEMA PARADO AUTOMÁTICAMENTE:</strong> El sensor de nivel de salida ha detectado tanque lleno. Evitando rebosamiento.</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="border-b border-[#e2dac9] dark:border-[#0f352a]/60 bg-[#faf8f4]/80 dark:bg-[#021f17]/80 backdrop-blur-md sticky top-0 z-40 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      
+      <!-- Brand Logo (Hidro Helix) -->
+      <div class="flex items-center">
+        <a href="index.html" class="h-12 w-auto flex items-center" title="Inicio - Hidro Helix">
+          <img src="assets/logo_hidrohelix.svg" alt="Hidro Helix" class="h-full w-auto object-contain" />
+        </a>
+      </div>
+
+      <!-- Institutional backing and Theme Switcher -->
+      <div class="flex items-center gap-6">
+        <!-- University Logo -->
+        <div class="h-10 w-auto hidden sm:flex items-center border-r border-[#e2dac9] dark:border-[#0f352a]/60 pr-6 gap-3">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400 dark:text-emerald-500/70 text-right leading-tight">
+            Proyecto de<br>Circuitos 1
+          </div>
+          <img src="assets/logo_udistrital.png" alt="Universidad Distrital Francisco José de Caldas" class="h-full w-auto object-contain univ-logo opacity-80" />
+        </div>
+
+        <button id="theme-toggle" type="button" class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-200 dark:focus:ring-slate-700 rounded-lg p-2.5 transition-all" aria-label="Cambiar tema">
+          <!-- Sun Icon -->
+          <svg id="theme-toggle-sun" class="hidden w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.46 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="theme-toggle-moon" class="w-6 h-6 text-slate-700 dark:text-slate-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+
+    <!-- PROJECT TITLE SECTION -->
+    <div class="mb-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 bg-[#faf8f4]/80 dark:bg-[#03211a]/50 border border-[#e8e2d5] dark:border-[#093d30]/60 rounded-2xl p-6 shadow-sm transition-colors duration-300 glass-panel">
+      <div>
+        <div class="flex items-center gap-2 mb-2 justify-center sm:justify-start">
+          <span class="bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">Prototipo #01</span>
+          <span class="bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">Circuitos 1</span>
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-[#2c1f1c] dark:text-white sm:text-4xl">
+          SISTEMA HIDRO HELIX
+        </h1>
+        <p class="mt-2 text-lg text-slate-600 dark:text-emerald-300/80">
+          Potabilización Análoga Modular para el Campo Colombiano
+        </p>
+      </div>
+
+      <!-- Metadata Box -->
+      <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-left border-t sm:border-t-0 sm:border-l border-[#e8e2d5] dark:border-[#093d30]/60 pt-4 sm:pt-0 sm:pl-6">
+        <div>
+          <span class="block text-amber-800/60 dark:text-emerald-500 font-medium">Docente</span>
+          <span class="font-semibold text-[#3f2a25] dark:text-emerald-200">Kristel Novoa</span>
+        </div>
+        <div>
+          <span class="block text-amber-800/60 dark:text-emerald-500 font-medium">Asignatura</span>
+          <span class="font-semibold text-[#3f2a25] dark:text-emerald-200">Circuitos 1</span>
+        </div>
+        <div>
+          <span class="block text-amber-800/60 dark:text-emerald-500 font-medium">Fecha</span>
+          <span class="font-semibold text-[#3f2a25] dark:text-emerald-200">30 Mayo 2026</span>
+        </div>
+        <div>
+          <span class="block text-amber-800/60 dark:text-emerald-500 font-medium">Integrantes</span>
+          <span class="font-semibold text-[#3f2a25] dark:text-emerald-200 block">Antuan Herrera B.</span>
+          <span class="font-semibold text-[#3f2a25] dark:text-emerald-200 block">Elkin Santiago Gómez M.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS NAVIGATION -->
+    <div class="border-[#e2dac9] dark:border-[#0f352a]/60 border-b mb-8 transition-colors duration-300">
+      <nav class="-mb-px flex space-x-6 sm:space-x-8 overflow-x-auto scrollbar-hide pb-0.5" aria-label="Tabs">
+        <button data-tab-target="tab-simulation" class="border-earth-600 dark:border-earth-500 text-earth-600 dark:text-earth-500 pb-4 px-1 border-b-2 font-medium text-sm transition-all focus:outline-none whitespace-nowrap">
+          <i class="fa-solid fa-water mr-2"></i>Simulación Hidráulica
+        </button>
+        <button data-tab-target="tab-circuit" class="border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 pb-4 px-1 border-b-2 font-medium text-sm transition-all focus:outline-none whitespace-nowrap">
+          <i class="fa-solid fa-microchip mr-2"></i>Esquema Eléctrico
+        </button>
+        <button data-tab-target="tab-docs" class="border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 pb-4 px-1 border-b-2 font-medium text-sm transition-all focus:outline-none whitespace-nowrap">
+          <i class="fa-solid fa-book mr-2"></i>Documentación Técnica
+        </button>
+        <button data-tab-target="tab-members" class="border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 pb-4 px-1 border-b-2 font-medium text-sm transition-all focus:outline-none whitespace-nowrap">
+          <i class="fa-solid fa-users mr-2"></i>Integrantes
+        </button>
+      </nav>
+    </div>
+
+    <!-- TAB 1: SIMULATION -->
+    <div id="tab-simulation" data-tab-content class="space-y-8 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Interactive SVG Diagram (Span 7) -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between transition-colors duration-300 min-h-[500px]">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">
+              Esquema de Funcionamiento Físico
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+              Interactúa con el sistema utilizando los controles del panel o haz clic en los depósitos de agua para rellenar/vaciar.
+            </p>
+          </div>
+
+          <!-- TURBO X10 WARNING ALERT -->
+          <div id="turbo-alert" class="hidden bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 px-4 py-2.5 rounded-xl text-xs font-semibold mb-4 flex items-center gap-2 animate-pulse">
+            <i class="fa-solid fa-triangle-exclamation text-base text-amber-500"></i>
+            <span><strong>ANIMACIÓN ACELERADA:</strong> Modo de simulación rápida a velocidad 10x activo. Las tasas de flujo y velocidades mecánicas están multiplicadas.</span>
+          </div>
+
+          <!-- DYNAMIC SCHEMATIC SVG -->
+          <div class="flex-grow flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/40 rounded-xl border border-slate-100 dark:border-slate-900 transition-colors duration-300">
+            <svg id="svg-schematic" viewBox="0 0 650 450" width="100%" height="100%" class="max-h-[380px]">
+              <!-- Grids/Guidelines (Optional, for building) -->
+              <defs>
+                <!-- Water texture pattern -->
+                <pattern id="water-bubbles" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <circle cx="5" cy="5" r="1.5" fill="rgba(255, 255, 255, 0.4)" />
+                  <circle cx="15" cy="12" r="1" fill="rgba(255, 255, 255, 0.3)" />
+                </pattern>
+                
+                <!-- Helix thread gradient -->
+                <linearGradient id="helix-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="50%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+                
+                <!-- Filter layers textures -->
+                <linearGradient id="sand-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#eab308" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#ca8a04" stop-opacity="0.9" />
+                </linearGradient>
+                <linearGradient id="gravel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#64748b" />
+                  <stop offset="100%" stop-color="#475569" />
+                </linearGradient>
+                <linearGradient id="carbon-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="poly-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#cbd5e1" />
+                </linearGradient>
+              </defs>
+              
+              <!-- 1. WATER SOURCE TANK (Cárcamo) (Bottom-Left) -->
+              <!-- Tank body frame -->
+              <rect x="25" y="240" width="130" height="150" rx="6" stroke="#94a3b8" stroke-width="4" fill="none" />
+              <!-- Water Volume (Interactive fill) -->
+              <rect id="svg-water-inlet" x="27" y="272" width="126" height="116" fill="#0ea5e9" opacity="0.75" rx="3" class="transition-all duration-100 cursor-pointer" title="Haga clic para rellenar" />
+              <rect x="27" y="272" width="126" height="116" fill="url(#water-bubbles)" opacity="0.6" pointer-events="none" />
+              <text x="90" y="320" font-weight="bold" fill="white" font-size="12" text-anchor="middle" pointer-events="none">AGUA CRUDA</text>
+              <text id="svg-text-inlet-liters" x="90" y="338" font-weight="extrabold" fill="white" font-size="13" text-anchor="middle" pointer-events="none">4.00 L</text>
+              
+              <!-- Nacimiento de Agua (Spring effect at bottom) -->
+              <g opacity="0.8">
+                <path d="M 40 380 Q 50 373 60 380 Q 70 373 80 380 Q 90 373 100 380" fill="none" stroke="#e0f2fe" stroke-width="2" class="water-flow-line animate-water" />
+                <circle cx="50" cy="385" r="2.5" fill="#e0f2fe" opacity="0.9" class="water-flow-line animate-water" />
+                <circle cx="75" cy="382" r="2" fill="#e0f2fe" opacity="0.9" class="water-flow-line animate-water" />
+                <circle cx="95" cy="384" r="1.5" fill="#e0f2fe" opacity="0.9" class="water-flow-line animate-water" />
+                <text x="90" y="375" fill="#e0f2fe" font-size="8.5" font-weight="black" text-anchor="middle" opacity="0.9" letter-spacing="0.5">Nacimiento Activo</text>
+              </g>
+              
+              <!-- 2. ARCHIMEDES SCREW HOUSING (Diagonal Cylinder) -->
+              <g transform="rotate(-35, 55, 365)">
+                <!-- Cylinder outer glass tube (Extended to x=40 to touch container bottom) -->
+                <rect x="40" y="345" width="255" height="40" rx="4" stroke="#94a3b8" stroke-dasharray="0" stroke-width="3.5" fill="rgba(203, 213, 225, 0.15)" />
+                <!-- Helix Shaft Line -->
+                <line x1="30" y1="365" x2="305" y2="365" stroke="#475569" stroke-width="8" stroke-linecap="round" />
+                
+                <!-- Helix Spiral Screw (Rotating illusion) -->
+                <g clip-path="url(#screw-clip)">
+                  <g id="svg-helix-screw" class="animate-screw">
+                    <!-- Helix threads repeating pattern. Every thread is 40px apart -->
+                    <path d="
+                      M 5 350 Q 15 350 15 365 Q 15 380 25 380 Q 35 380 35 365 Q 35 350 45 350
+                      M 45 350 Q 55 350 55 365 Q 55 380 65 380 Q 75 380 75 365 Q 75 350 85 350
+                      M 85 350 Q 95 350 95 365 Q 95 380 105 380 Q 115 380 115 365 Q 115 350 125 350
+                      M 125 350 Q 135 350 135 365 Q 135 380 145 380 Q 155 380 155 365 Q 155 350 165 350
+                      M 165 350 Q 175 350 175 365 Q 175 380 185 380 Q 195 380 195 365 Q 195 350 205 350
+                      M 205 350 Q 215 350 215 365 Q 215 380 225 380 Q 235 380 235 365 Q 235 350 245 350
+                      M 245 350 Q 255 350 255 365 Q 255 380 265 380 Q 275 380 275 365 Q 275 350 285 350
+                      M 285 350 Q 295 350 295 365 Q 295 380 305 380 Q 315 380 315 365 Q 315 350 325 350
+                    " stroke="url(#helix-grad)" stroke-width="10" fill="none" stroke-linecap="round" />
+                  </g>
+                </g>
+                
+                <!-- Clip path to keep helix inside the cylinder tube limits -->
+                <clipPath id="screw-clip">
+                  <rect x="42" y="347" width="251" height="36" />
+                </clipPath>
+ 
+                <!-- Water inside the screw tube (flowing up) -->
+                <path id="svg-screw-water-stream" d="M 42 375 L 293 375" stroke="#38bdf8" stroke-width="8" opacity="0.65" class="water-flow-line animate-water" />
+              </g>
+
+              <!-- 3. MOTORREDUCTOR (Top of Screw) -->
+              <g transform="translate(201, 154) rotate(-35)">
+                <!-- Motor cylindrical head -->
+                <rect x="0" y="0" width="30" height="40" rx="3" fill="#334155" stroke="#1e293b" stroke-width="2" />
+                <path d="M 10 -6 L 20 -6 L 20 0 L 10 0 Z" fill="#64748b" />
+                <!-- Motor cooling fins -->
+                <line x1="5" y1="5" x2="5" y2="35" stroke="#475569" stroke-width="1.5" />
+                <line x1="10" y1="5" x2="10" y2="35" stroke="#475569" stroke-width="1.5" />
+                <line x1="15" y1="5" x2="15" y2="35" stroke="#475569" stroke-width="1.5" />
+                <line x1="20" y1="5" x2="20" y2="35" stroke="#475569" stroke-width="1.5" />
+                <line x1="25" y1="5" x2="25" y2="35" stroke="#475569" stroke-width="1.5" />
+                <!-- Gearbox connection -->
+                <rect x="7" y="40" width="16" height="15" fill="#475569" />
+              </g>
+              
+              <!-- 4. WATER FALL PIPES -->
+              <!-- Water pouring out from Archimedes top exit into Filter box -->
+              <path d="M 251 227 C 265 227, 290 220, 295 240" fill="none" stroke="#0ea5e9" stroke-width="5" stroke-linecap="round" class="water-flow-line animate-water-fast opacity-80" />
+              
+              <!-- 5. FILTER TAMIZ (Down level) -->
+              <!-- Filter Frame -->
+              <rect x="250" y="240" width="140" height="150" rx="4" stroke="#94a3b8" stroke-width="3" fill="none" />
+              <!-- Inlet funnel -->
+              <path d="M 290 240 L 330 240 L 320 250 L 300 250 Z" fill="#64748b" />
+              
+              <!-- Filter Layers -->
+              <!-- Gravilla Mona -->
+              <rect x="253" y="255" width="134" height="35" fill="url(#sand-grad)" />
+              <text x="320" y="275" fill="#78350f" font-size="9" font-weight="bold" text-anchor="middle" opacity="0.9">GRAVILLA MONA</text>
+              
+              <!-- Malla Industrial -->
+              <rect x="253" y="291" width="134" height="35" fill="url(#gravel-grad)" />
+              <text x="320" y="310" fill="white" font-size="9" font-weight="bold" text-anchor="middle" opacity="0.8">MALLA INDUSTRIAL</text>
+ 
+              <!-- Tela de Polipropileno -->
+              <rect x="253" y="327" width="134" height="58" fill="url(#poly-grad)" />
+              <text x="320" y="360" fill="#334155" font-size="8" font-weight="bold" text-anchor="middle" opacity="0.9">TELA DE POLIPROPILENO</text>
+
+              <!-- Filter label -->
+              <rect x="285" y="242" width="70" height="13" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1" />
+              <text x="320" y="251" fill="#1e293b" font-size="8.5" font-weight="bold" text-anchor="middle">FILTRO TAMIZ</text>
+
+              <!-- Droplets falling inside filter -->
+              <g stroke="#38bdf8" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75" class="water-flow-line animate-water">
+                <line x1="280" y1="250" x2="280" y2="370" stroke-dasharray="1, 8" />
+                <line x1="310" y1="250" x2="310" y2="370" stroke-dasharray="3, 10" />
+                <line x1="330" y1="250" x2="330" y2="370" stroke-dasharray="2, 6" />
+                <line x1="360" y1="250" x2="360" y2="370" stroke-dasharray="1, 9" />
+              </g>
+
+              <!-- Outlet pipe from filter bottom to UV chamber (Ley de Pascal) -->
+              <path d="M 320 385 L 320 405 L 430 405 L 430 360 L 440 360" fill="none" stroke="#0ea5e9" stroke-width="4.5" stroke-linecap="round" class="water-flow-line animate-water" />
+
+              <!-- 6. UV-C DISINFECTION & OUTLET TANK (Right - Same Height & Wider) -->
+              <!-- Tank frame -->
+              <rect x="430" y="240" width="170" height="150" rx="6" stroke="#94a3b8" stroke-width="4" fill="none" />
+              <!-- Treated Water volume (Dynamic) -->
+              <rect id="svg-water-outlet" x="432" y="373" width="166" height="15" fill="#06b6d4" opacity="0.65" rx="3" class="transition-all duration-100 cursor-pointer" title="Haga clic para drenar" />
+              <rect x="432" y="373" width="166" height="15" fill="url(#water-bubbles)" opacity="0.4" pointer-events="none" />
+              
+              <!-- Labels and Liters indicator -->
+              <text x="515" y="320" font-weight="bold" fill="white" font-size="12" text-anchor="middle" pointer-events="none">AGUA POTABLE</text>
+              <text id="svg-text-outlet-liters" x="515" y="338" font-weight="extrabold" fill="white" font-size="13" text-anchor="middle" pointer-events="none">0.50 L</text>
+
+              <!-- UV-C Lightbulb (Vertical Purple Tube) -->
+              <g transform="translate(470, 250)">
+                <!-- Light glow (purple circle) -->
+                <rect id="svg-uv-glow" x="-15" y="-10" width="60" height="130" rx="30" fill="#a855f7" opacity="0.35" class="animate-uv hidden" pointer-events="none" />
+                <!-- Bulb tube structure -->
+                <rect x="5" y="0" width="20" height="130" rx="8" fill="#e9d5ff" stroke="#a855f7" stroke-width="2.5" />
+                <!-- Electric filaments -->
+                <line x1="10" y1="10" x2="10" y2="120" stroke="#f472b6" stroke-width="1.2" />
+                <line x1="20" y1="10" x2="20" y2="120" stroke="#f472b6" stroke-width="1.2" />
+                <!-- Filament caps -->
+                <rect x="5" y="0" width="20" height="12" fill="#64748b" />
+                <rect x="5" y="118" width="20" height="12" fill="#64748b" />
+                <text x="15" y="70" font-weight="bold" fill="#701a75" font-size="10" text-anchor="middle" transform="rotate(-90,15,70)">LUZ UV-C</text>
+              </g>
+
+              <!-- Level Sensor Alarm (Sensor Nivel Off) -->
+              <g transform="translate(555, 240)">
+                <!-- Main mount -->
+                <rect x="0" y="0" width="20" height="15" fill="#475569" />
+                <!-- Float rod -->
+                <line x1="10" y1="15" x2="10" y2="35" stroke="#64748b" stroke-width="3" />
+                <!-- Float ball -->
+                <circle cx="10" cy="35" r="8" fill="#eab308" stroke="#ca8a04" stroke-width="1.5" />
+                <!-- Label text -->
+                <text x="-5" y="-5" font-size="8.5" fill="#475569" class="dark:fill-slate-400 font-bold" text-anchor="middle">Sensor Nivel</text>
+              </g>
+
+              <!-- Outflow Water Tap (Grifo/Válvula) -->
+              <g transform="translate(600, 345)">
+                <!-- Pipe connection -->
+                <rect x="-10" y="10" width="20" height="15" fill="#64748b" />
+                <!-- Faucet nozzle -->
+                <path d="M 10 15 L 15 15 L 15 30 L 10 30 Z" fill="#475569" />
+                <!-- Turning valve lever -->
+                <path d="M 0 5 L 20 5 L 10 15 Z" fill="#ef4444" />
+                <!-- Drip (Only if operating) -->
+                <circle cx="12.5" cy="38" r="2" fill="#06b6d4" class="water-flow-line animate-water" />
+              </g>
+
+              <!-- Compass Rose / Wind Compass (Bottom-Left Decorative) -->
+              <g transform="translate(70, 70) scale(0.65)" opacity="0.6">
+                <circle cx="0" cy="0" r="30" stroke="#94a3b8" stroke-width="1.5" fill="none" />
+                <!-- North, South, East, West lines -->
+                <path d="M 0 -35 L 0 35 M -35 0 L 35 0" stroke="#475569" stroke-width="1" />
+                <!-- Points -->
+                <polygon points="0,-35 4,-5 0,0" fill="#dc2626" />
+                <polygon points="0,-35 -4,-5 0,0" fill="#ef4444" />
+                <polygon points="0,35 4,5 0,0" fill="#334155" />
+                <polygon points="0,35 -4,5 0,0" fill="#475569" />
+                <polygon points="35,0 5,-4 0,0" fill="#334155" />
+                <polygon points="35,0 5,4 0,0" fill="#475569" />
+                <polygon points="-35,0 -5,-4 0,0" fill="#334155" />
+                <polygon points="-35,0 -5,4 0,0" fill="#475569" />
+                <text x="0" y="-38" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">N</text>
+                <text x="0" y="47" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">S</text>
+                <text x="43" y="4" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">E</text>
+                <text x="-48" y="4" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle">W</text>
+              </g>
+
+              <!-- SCALE RULER (Bottom) -->
+              <g transform="translate(230, 420)">
+                <line x1="0" y1="0" x2="160" y2="0" stroke="#64748b" stroke-width="2" />
+                <!-- Ticks -->
+                <line x1="0" y1="0" x2="0" y2="-6" stroke="#64748b" stroke-width="2" />
+                <line x1="40" y1="0" x2="40" y2="-4" stroke="#64748b" stroke-width="1.5" />
+                <line x1="80" y1="0" x2="80" y2="-6" stroke="#64748b" stroke-width="2" />
+                <line x1="120" y1="0" x2="120" y2="-4" stroke="#64748b" stroke-width="1.5" />
+                <line x1="160" y1="0" x2="160" y2="-6" stroke="#64748b" stroke-width="2" />
+                <!-- Text -->
+                <text x="0" y="-10" font-size="9" fill="#64748b" text-anchor="middle">0</text>
+                <text x="40" y="-10" font-size="8" fill="#64748b" text-anchor="middle">1</text>
+                <text x="80" y="-10" font-size="9" fill="#64748b" text-anchor="middle">2</text>
+                <text x="120" y="-10" font-size="8" fill="#64748b" text-anchor="middle">3</text>
+                <text x="160" y="-10" font-size="9" fill="#64748b" text-anchor="middle">4 m</text>
+              </g>
+
+              <!-- ELECTRONIC CONTROL BOX (Top Right) -->
+              <g transform="translate(470, 10)">
+                <rect x="0" y="0" width="135" height="75" rx="5" fill="#1e293b" stroke="#475569" stroke-width="3" />
+                <text x="67.5" y="16" fill="white" font-size="9.5" font-weight="bold" text-anchor="middle">SISTEMA ELECTRÓNICO</text>
+                
+                <!-- Status LEDs inside the box -->
+                <g transform="translate(15, 30)">
+                  <!-- PWR LED -->
+                  <circle id="svg-led-power" cx="10" cy="15" r="4.5" fill="#64748b" />
+                  <text x="20" y="18" fill="#94a3b8" font-size="8" font-weight="semibold">PWR</text>
+                  
+                  <!-- RELAY LED -->
+                  <circle id="svg-led-relay" cx="50" cy="15" r="4.5" fill="#64748b" />
+                  <text x="60" y="18" fill="#94a3b8" font-size="8" font-weight="semibold">RLY</text>
+                  
+                  <!-- SENSOR LED -->
+                  <circle id="svg-led-sensor" cx="90" cy="15" r="4.5" fill="#e2e8f0" />
+                  <text x="100" y="18" fill="#94a3b8" font-size="8" font-weight="semibold">FULL</text>
+                </g>
+                <text x="67.5" y="65" fill="#cbd5e1" font-size="8" text-anchor="middle" font-style="italic">Control Análogo 12V</text>
+              </g>
+              
+              <!-- Cables connecting box to components -->
+              <!-- Box to Level sensor -->
+              <path d="M 570 85 L 570 220 L 565 220 L 565 240" fill="none" stroke="#1e293b" stroke-width="1.5" opacity="0.6" />
+              <!-- Box to Motor -->
+              <path d="M 470 50 L 205 50 L 205 135" fill="none" stroke="#1e293b" stroke-width="1.5" opacity="0.6" />
+              <!-- Box to UV-C bulb -->
+              <path d="M 520 85 L 520 220 L 485 220 L 485 250" fill="none" stroke="#1e293b" stroke-width="1.5" opacity="0.6" />
+            </svg>
+          </div>
+          
+          <!-- Quick Status Footer -->
+          <div class="mt-4 border-t border-slate-100 dark:border-slate-800 pt-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-cyan-500 animate-pulse"></span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Haga clic en los tanques para interactuar rápidamente.</span>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400">PROTOTIPO DE CIRCUITOS 1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Control Panel & Stats (Span 5) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- Control Panel Card -->
+          <div class="bg-white/80 dark:bg-[#03211a]/80 border border-[#e8e2d5] dark:border-[#093d30]/60 rounded-2xl p-6 shadow-sm transition-colors duration-300 glass-panel">
+            <h3 class="text-lg font-bold text-[#2c1f1c] dark:text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-earth-500"></i>Panel de Control
+            </h3>
+            
+            <!-- Master Control Switch -->
+            <div class="mb-6">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-emerald-600/80 mb-2">Interruptor Principal</span>
+              <button id="btn-toggle-power" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-white font-bold transition-all shadow-md focus:ring-4 focus:outline-none">
+                <!-- Power Play Icon -->
+                <i class="fa-solid fa-play play-icon text-lg"></i>
+                <span class="play-text">Encender Sistema</span>
+                <!-- Power Pause Icon -->
+                <i class="fa-solid fa-pause pause-icon text-lg hidden"></i>
+                <span class="pause-text hidden">Pausar Sistema</span>
+              </button>
+            </div>
+
+            <!-- Motor Speed (Voltage adjust) slider -->
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-emerald-600/80">Ajuste de Voltaje Motor (Velocidad)</span>
+                <span class="text-xs font-semibold text-earth-500" id="txt-speed-multiplier">12.0 V</span>
+              </div>
+              <input id="slider-speed" type="range" min="3.0" max="12.0" step="0.5" value="12.0" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-earth-500" oninput="document.getElementById('txt-speed-multiplier').textContent = parseFloat(this.value).toFixed(1) + ' V'">
+              <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                <span>3.0 V (Mínimo)</span>
+                <span>10.0 V (Límite - Elevación lenta)</span>
+                <span>12.0 V (Máximo)</span>
+              </div>
+              
+              <!-- Accelerated speed multiplier control -->
+              <div class="mt-4 flex items-center justify-between border-t border-slate-200/50 dark:border-slate-800/80 pt-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-emerald-600/80">Aceleración de Tiempo</span>
+                <button id="btn-turbo" class="py-1.5 px-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-lg text-xs transition-all flex items-center justify-center gap-1.5 border border-slate-200 dark:border-slate-700">
+                  <i class="fa-solid fa-gauge-high text-amber-500"></i> Acelerador x10
+                </button>
+              </div>
+            </div>
+
+            <!-- Manual Triggers / Refills -->
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-emerald-600/80 mb-2">Acciones Manuales (Simulador)</span>
+              <div class="grid grid-cols-2 gap-3">
+                <button id="btn-refill-source" class="py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 border border-slate-200 dark:border-slate-700">
+                  <i class="fa-solid fa-fill-drip text-earth-500"></i> Llenar Agua Cruda
+                </button>
+                <button id="btn-drain-outlet" class="py-2 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 border border-slate-200 dark:border-slate-700">
+                  <i class="fa-solid fa-faucet-drip text-cyan-500"></i> Drenar Agua Potable
+                </button>
+              </div>
+              <button id="btn-reset" class="w-full mt-3 py-2 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 border border-slate-200 dark:border-slate-700">
+                <i class="fa-solid fa-rotate-left"></i> Restablecer Niveles Base
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Live Metrics Card -->
+          <div class="bg-white/80 dark:bg-[#03211a]/80 border border-[#e8e2d5] dark:border-[#093d30]/60 rounded-2xl p-6 shadow-sm transition-colors duration-300 glass-panel">
+            <h3 class="text-lg font-bold text-[#2c1f1c] dark:text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-chart-simple text-emerald-500"></i>Estado y Mediciones Físicas
+            </h3>
+
+            <!-- State badge row -->
+            <div class="mb-4 flex justify-between items-center py-2 border-b border-slate-100 dark:border-slate-800">
+              <span class="text-sm text-slate-500 dark:text-emerald-300/70">Estado del Sistema</span>
+              <span id="txt-system-state" class="font-bold text-slate-500">Cargando...</span>
+            </div>
+
+            <!-- Volume Purified row -->
+            <div class="mb-6 flex justify-between items-center py-2 border-b border-[#e2dac9] dark:border-[#0f352a]/60">
+              <span class="text-sm text-slate-500 dark:text-emerald-300/70">Total Agua Potabilizada</span>
+              <span id="txt-liters-purified" class="text-2xl font-black text-earth-600 dark:text-earth-500">0.00 L</span>
+            </div>
+
+            <!-- Inlet volume progress -->
+            <div class="mb-4">
+              <div class="flex justify-between items-center mb-1 text-xs">
+                <span class="font-semibold text-slate-600 dark:text-slate-400">Nivel Tanque de Entrada (Agua Cruda)</span>
+                <span id="txt-inlet-percent" class="font-bold text-slate-700 dark:text-slate-300">0%</span>
+              </div>
+              <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                <div id="bar-inlet-fill" class="bg-blue-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Outlet volume progress -->
+            <div>
+              <div class="flex justify-between items-center mb-1 text-xs">
+                <span class="font-semibold text-slate-600 dark:text-slate-400">Nivel Tanque de Salida (Agua Potable)</span>
+                <span id="txt-outlet-percent" class="font-bold text-slate-700 dark:text-slate-300">0%</span>
+              </div>
+              <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                <div id="bar-outlet-fill" class="bg-cyan-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                <span>Vacio (0%)</span>
+                <span>Límite Control (90%)</span>
+                <span>Lleno (100%)</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SECCIÓN IMPACTO RURAL Y AGRO (Full Width) -->
+      <div class="mt-12 bg-emerald-50/30 dark:bg-[#02241b]/20 border border-[#e2dac9] dark:border-[#0f352a]/60 rounded-3xl p-6 sm:p-8 glass-panel shadow-sm">
+        <div class="max-w-3xl mb-8">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-900/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+              <i class="fa-solid fa-leaf"></i> Enfoque Agro-Social
+            </span>
+            <span class="bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-900/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+              Colombia Rural
+            </span>
+          </div>
+          <h3 class="text-2xl font-black text-[#2c1f1c] dark:text-[#e6f0ed]">
+            Innovación Social para el Campo Colombiano
+          </h3>
+          <p class="text-slate-600 dark:text-emerald-200/70 mt-2 text-sm leading-relaxed">
+            El prototipo <strong>Hidro Helix</strong> se diseñó bajo una premisa de sustentabilidad y autonomía. Al no depender de repuestos importados ni circuitos digitales vulnerables a la humedad, es una solución ideal para las Zonas no Interconectadas (ZNI) de nuestro país.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Guajira -->
+          <div class="bg-white/60 dark:bg-[#03211a]/60 p-5 rounded-2xl border border-[#e8e2d5] dark:border-[#093d30]/60 hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-4 font-bold text-lg">
+              <i class="fa-solid fa-sun-plant-wilt"></i>
+            </div>
+            <h4 class="font-bold text-base text-[#2c1f1c] dark:text-white mb-2">La Guajira & Regiones Áridas</h4>
+            <p class="text-xs text-slate-500 dark:text-emerald-300/70 leading-relaxed">
+              <strong>Alta turbidez y lodos:</strong> Los pozos veredales suelen acumular arcilla. Mientras que las bombas tradicionales se obstruyen y queman sus aspas rápidas, el <strong>tornillo de Arquímedes</strong> eleva sólidos suspendidos y lodos mecánicamente sin sufrir desgaste interno.
+            </p>
+          </div>
+
+          <!-- Card 2: Chocó -->
+          <div class="bg-white/60 dark:bg-[#03211a]/60 p-5 rounded-2xl border border-[#e8e2d5] dark:border-[#093d30]/60 hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/60 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4 font-bold text-lg">
+              <i class="fa-solid fa-cloud-showers-water"></i>
+            </div>
+            <h4 class="font-bold text-base text-[#2c1f1c] dark:text-white mb-2">Zonas de Lluvia y Selva (Chocó)</h4>
+            <p class="text-xs text-slate-500 dark:text-emerald-300/70 leading-relaxed">
+              <strong>Zonas No Interconectadas:</strong> En regiones fluviales y lluviosas sin energía eléctrica constante, el circuito corre a <strong>12V DC</strong>. Puede cargarse con un panel solar de 50W y baterías pequeñas, garantizando agua limpia sin depender de gasolina ni plantas eléctricas.
+            </p>
+          </div>
+
+          <!-- Card 3: Andes -->
+          <div class="bg-white/60 dark:bg-[#03211a]/60 p-5 rounded-2xl border border-[#e8e2d5] dark:border-[#093d30]/60 hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-4 font-bold text-lg">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h4 class="font-bold text-base text-[#2c1f1c] dark:text-white mb-2">Comunidades Cafeteras</h4>
+            <p class="text-xs text-slate-500 dark:text-emerald-300/70 leading-relaxed">
+              <strong>Fácil mantenimiento análogo:</strong> No hay microchips programados ni amplificadores delicados. Si un relé o sensor falla, cualquier electricista rural puede repararlo o sustituirlo con repuestos de motocicleta de 12V comunes en cualquier vereda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ELECTRICAL SCHEMATIC -->
+    <div id="tab-circuit" data-tab-content class="hidden space-y-8 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Circuit Diagram SVG (Span 7) -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between transition-colors duration-300 min-h-[500px]">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">
+              Plano de Circuitos - Control Electromecánico
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+              Esquema unifilar dinámico de control de 12V. Las líneas iluminadas indican el flujo actual de corriente en el sistema.
+            </p>
+          </div>
+
+          <!-- INTERACTIVE CIRCUIT SVG -->
+          <div class="flex-grow flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/40 rounded-xl border border-slate-100 dark:border-slate-900 transition-colors duration-300">
+            <svg id="svg-circuit-diagram" viewBox="0 0 600 350" width="100%" height="100%" class="max-h-[350px]">
+              
+              <!-- Definitions for symbols and gradients -->
+              <defs>
+                <!-- Glow Filters for Active Wires -->
+                <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="glow-green" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- CIRCUIT LABELS -->
+              <!-- 12V DC Battery/Source Symbol -->
+              <g transform="translate(40, 150)">
+                <!-- Main bracket lines -->
+                <line x1="0" y1="0" x2="30" y2="0" stroke="currentColor" stroke-width="2" />
+                <line x1="50" y1="0" x2="80" y2="0" stroke="currentColor" stroke-width="2" />
+                <!-- Long plate (positive) -->
+                <line x1="30" y1="-20" x2="30" y2="20" stroke="currentColor" stroke-width="3" />
+                <text x="25" y="-25" font-size="12" font-weight="bold" fill="currentColor">+</text>
+                <!-- Short plate (negative) -->
+                <line x1="50" y1="-10" x2="50" y2="10" stroke="currentColor" stroke-width="5" />
+                <text x="52" y="-25" font-size="12" font-weight="bold" fill="currentColor">-</text>
+                
+                <text x="40" y="35" font-size="10.5" font-weight="bold" fill="currentColor" text-anchor="middle">Fuente 12V DC</text>
+              </g>
+
+              <!-- SWITCH SYMBOL (Sensor de Nivel NC) -->
+              <g transform="translate(180, 50)">
+                <!-- Left connection point -->
+                <circle cx="0" cy="0" r="4" fill="currentColor" />
+                <!-- Right connection point -->
+                <circle cx="50" cy="0" r="4" fill="currentColor" />
+                <!-- Switch Lever (Interactive) -->
+                <!-- Defaults to closed: connected to (50, 0) -->
+                <line id="circuit-sensor-switch" x1="0" y1="0" x2="50" y2="0" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" class="transition-all duration-300" />
+                
+                <text x="25" y="-15" font-size="10" font-weight="bold" fill="currentColor" text-anchor="middle">Sensor Nivel (NC)</text>
+              </g>
+
+              <!-- RELAY COIL SYMBOL (Bobina del Relé) -->
+              <g transform="translate(320, 25)">
+                <!-- Rectangle representation -->
+                <rect x="0" y="10" width="50" height="30" fill="none" stroke="currentColor" stroke-width="2" />
+                <!-- Diagonal stripe inside for standard coil symbol -->
+                <line x1="0" y1="10" x2="50" y2="40" stroke="currentColor" stroke-width="1.5" />
+                <!-- Connection terminals -->
+                <line x1="-20" y1="25" x2="0" y2="25" stroke="currentColor" stroke-width="2" />
+                <line x1="50" y1="25" x2="70" y2="25" stroke="currentColor" stroke-width="2" />
+                
+                <!-- Coil core dashes (Magnetic coupling representation) -->
+                <line x1="25" y1="48" x2="25" y2="85" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.5" />
+                
+                <text x="25" y="-2" font-size="10" font-weight="bold" fill="currentColor" text-anchor="middle">Bobina Relé</text>
+              </g>
+
+              <!-- RELAY CONTACT SWITCH SYMBOL (SPDT NC/NO Contacts) -->
+              <g transform="translate(325, 110)">
+                <!-- COM (Left connector) -->
+                <circle cx="0" cy="20" r="4" fill="currentColor" />
+                <!-- NC (Normally Closed connector, upper right) -->
+                <circle cx="40" cy="0" r="4" fill="currentColor" opacity="0.7" />
+                <text x="50" y="4" font-size="8" font-weight="bold" fill="currentColor" opacity="0.6">NC</text>
+                <!-- NO (Normally Open connector, lower right) -->
+                <circle cx="40" cy="20" r="4" fill="currentColor" />
+                <text x="50" y="24" font-size="8" font-weight="bold" fill="currentColor" opacity="0.6">NO</text>
+                
+                <!-- Contact lever (Conmuta entre NC [y2=0] y NO [y2=20]) -->
+                <line id="circuit-relay-switch" x1="0" y1="20" x2="40" y2="20" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" class="transition-all duration-300" />
+                
+                <text x="20" y="42" font-size="9" font-weight="bold" fill="currentColor" text-anchor="middle">Contacto Relé</text>
+              </g>
+
+              <!-- MOTOR SYMBOL (Tornillo de Arquímedes) -->
+              <g transform="translate(480, 95)">
+                <!-- Main outer circle -->
+                <circle cx="20" cy="20" r="22" fill="none" stroke="currentColor" stroke-width="2.5" />
+                <!-- M letter inside -->
+                <text x="20" y="27" font-size="20" font-weight="extrabold" fill="currentColor" text-anchor="middle">M</text>
+                <!-- Ground connector lines -->
+                <line x1="20" y1="42" x2="20" y2="55" stroke="currentColor" stroke-width="2" />
+                <!-- Brush contact points -->
+                <rect x="-4" y="17" width="6" height="6" fill="currentColor" />
+                <rect x="38" y="17" width="6" height="6" fill="currentColor" />
+                
+                <text x="20" y="-12" font-size="10" font-weight="bold" fill="currentColor" text-anchor="middle">Motorreductor</text>
+              </g>
+
+              <!-- UV LIGHT LAMP SYMBOL (Luz UV) -->
+              <g transform="translate(480, 215)">
+                <!-- Circle with crossing diagonals for light/lamp symbol -->
+                <circle cx="20" cy="20" r="20" fill="none" stroke="currentColor" stroke-width="2.5" />
+                <line x1="6" y1="6" x2="34" y2="34" stroke="currentColor" stroke-width="1.5" />
+                <line x1="6" y1="34" x2="34" y2="6" stroke="currentColor" stroke-width="1.5" />
+                <!-- Ground connection -->
+                <line x1="20" y1="40" x2="20" y2="55" stroke="currentColor" stroke-width="2" />
+                
+                <text x="20" y="-10" font-size="10" font-weight="bold" fill="currentColor" text-anchor="middle">Lámpara UV-C</text>
+              </g>
+
+              <!-- GROUND CHASSIS CONNECTION (GND) -->
+              <g transform="translate(180, 270)">
+                <!-- Vertical lead -->
+                <line x1="0" y1="0" x2="0" y2="25" stroke="currentColor" stroke-width="2" />
+                <!-- Ground plates -->
+                <line x1="-15" y1="25" x2="15" y2="25" stroke="currentColor" stroke-width="3" />
+                <line x1="-10" y1="30" x2="10" y2="30" stroke="currentColor" stroke-width="2" />
+                <line x1="-5" y1="35" x2="5" y2="35" stroke="currentColor" stroke-width="1.5" />
+                <text x="0" y="48" font-size="9" fill="currentColor" text-anchor="middle">GND (0V)</text>
+              </g>
+
+              <!-- CIRCUIT PATH WIRES (Base layer - Slate Color) -->
+              <g stroke="#64748b" stroke-width="2" fill="none" opacity="0.4">
+                <!-- Positive 12V rail to Sensor and Relay Common (COM) -->
+                <path d="M 40 150 L 20 150 L 20 50 L 180 50 M 20 130 L 325 130" />
+                <!-- Sensor to Relay Coil and UV Lamp Positive -->
+                <path d="M 230 50 L 300 50 M 260 50 L 260 235 L 480 235" />
+                <!-- Relay Coil to ground -->
+                <path d="M 390 50 L 410 50 L 410 270" />
+                <!-- Relay NO contact to Motor Positive -->
+                <path d="M 365 130 L 440 130 L 440 115 L 480 115" />
+                <!-- Negative return rail (GND) -->
+                <path d="M 120 150 L 120 270 L 500 270" />
+                <!-- Ground connections from Motor & UV Lamp -->
+                <path d="M 500 137 L 500 270 M 500 255 L 500 270" />
+              </g>
+
+              <!-- ACTIVE CURRENT FLOW GLOW OVERLAYS (Shown when energized) -->
+              <!-- Coil & UV Circuit (Green Glow - Active when Sensor is Closed) -->
+              <g class="circuit-coil-glow hidden" stroke="#22c55e" stroke-width="2.5" fill="none" filter="url(#glow-green)">
+                <path d="M 40 150 L 20 150 L 20 50 L 180 50" class="animate-current" />
+                <path d="M 230 50 L 300 50 M 260 50 L 260 235 L 480 235" class="animate-current" />
+                <path d="M 390 50 L 410 50 L 410 270" class="animate-current" />
+                <path d="M 120 150 L 120 270 L 500 270" class="animate-current" />
+                <path d="M 500 255 L 500 270" class="animate-current" />
+              </g>
+
+              <!-- Power Load Circuit (Cyan Glow - Active when Relay is Closed & Running) -->
+              <g class="circuit-glow hidden" stroke="#0ea5e9" stroke-width="2.5" fill="none" filter="url(#glow-cyan)">
+                <path d="M 20 130 L 325 130" class="animate-current" />
+                <path d="M 365 130 L 440 130 L 440 115 L 480 115" class="animate-current" />
+                <path d="M 500 137 L 500 270" class="animate-current" />
+              </g>
+
+            </svg>
+          </div>
+
+          <!-- Quick Explainer Footer -->
+          <div class="mt-4 border-t border-slate-100 dark:border-slate-800 pt-4 text-xs text-slate-500 dark:text-slate-400">
+            <p>
+              <strong class="text-slate-800 dark:text-slate-200">Concepto de Circuitos 1:</strong> El circuito demuestra el uso de un relé para controlar un motor mediante contactos de potencia NO (dejando NC libre para cambios de lógica), mientras la lámpara UV-C se activa directamente por el sensor de nivel en paralelo con la bobina.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Electrical Telemetry Grid (Span 5) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          
+          <!-- State Telemetry Panel -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm transition-colors duration-300">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-bolt text-amber-500"></i>Telemetría Eléctrica
+            </h3>
+
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Voltage Box -->
+              <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-100 dark:border-slate-900 text-center transition-colors duration-300">
+                <span class="text-xs text-slate-400 dark:text-slate-500 font-semibold block uppercase">Voltaje de Entrada</span>
+                <span id="txt-voltage" class="text-2xl font-black text-slate-800 dark:text-slate-200">12.0 V</span>
+              </div>
+
+              <!-- Power Consumption Box -->
+              <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-100 dark:border-slate-900 text-center transition-colors duration-300">
+                <span class="text-xs text-slate-400 dark:text-slate-500 font-semibold block uppercase">Potencia Activa</span>
+                <span id="txt-power-consumption" class="text-2xl font-black text-amber-500">0.00 W</span>
+              </div>
+
+              <!-- Total Current Box -->
+              <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-100 dark:border-slate-900 text-center col-span-2 transition-colors duration-300">
+                <span class="text-xs text-slate-400 dark:text-slate-500 font-semibold block uppercase">Consumo Total de Corriente</span>
+                <span id="txt-total-current" class="text-3xl font-extrabold text-blue-500 dark:text-blue-400">0.000 A</span>
+              </div>
+            </div>
+
+            <!-- Current Breakdown details -->
+            <div class="mt-6 space-y-3">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Desglose de Corriente por Carga</span>
+              
+              <!-- Motor Current -->
+              <div class="flex justify-between items-center text-sm py-1.5 border-b border-slate-100 dark:border-slate-800">
+                <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><i class="fa-solid fa-gears text-slate-400"></i> Motorreductor (12V)</span>
+                <span id="txt-motor-current" class="font-semibold text-slate-800 dark:text-slate-200">0.00 A</span>
+              </div>
+              
+              <!-- UV lamp Current -->
+              <div class="flex justify-between items-center text-sm py-1.5 border-b border-slate-100 dark:border-slate-800">
+                <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><i class="fa-solid fa-lightbulb text-purple-500"></i> Lámpara UV-C (12V)</span>
+                <span id="txt-uv-current" class="font-semibold text-slate-800 dark:text-slate-200">0.00 A</span>
+              </div>
+
+              <!-- Relay Coil Voltage -->
+              <div class="flex justify-between items-center text-sm py-1.5 border-b border-slate-100 dark:border-slate-800">
+                <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><i class="fa-solid fa-toggle-on text-blue-500"></i> Bobina Relé (Coil)</span>
+                <span id="txt-coil-voltage" class="font-semibold text-slate-800 dark:text-slate-200">0.0 V</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Component Status Badges -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm transition-colors duration-300">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-blue-500"></i>Estados del Circuito
+            </h3>
+
+            <div class="space-y-4">
+              <!-- Relay state row -->
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="block font-semibold text-sm text-slate-700 dark:text-slate-300">Contactos del Relé</span>
+                  <span class="text-[10px] text-slate-400 dark:text-slate-500">Interruptor de fuerza de bobina activa</span>
+                </div>
+                <span id="badge-relay-state" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-800">Cargando...</span>
+              </div>
+
+              <!-- Level sensor state row -->
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="block font-semibold text-sm text-slate-700 dark:text-slate-300">Sensor de Nivel de Salida</span>
+                  <span class="text-[10px] text-slate-400 dark:text-slate-500">Interruptor de flotador mecánico NC</span>
+                </div>
+                <span id="badge-sensor-state" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-100 text-slate-800">Cargando...</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: DOCUMENTATION -->
+    <div id="tab-docs" data-tab-content class="hidden animate-fade-in">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm transition-colors duration-300">
+        
+        <div class="prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-8">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-6 mb-8 flex flex-col lg:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+              <span class="text-blue-500 font-bold uppercase tracking-wider text-xs">Información Técnica del Prototipo</span>
+              <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Manual de Ingeniería del Proyecto</h2>
+              <p class="text-slate-500 dark:text-slate-400 mt-2 text-sm">Especificaciones de componentes, ecuaciones físicas y análisis de circuitos eléctricos para el Sistema Hidro Helix.</p>
+            </div>
+            <div class="flex flex-row flex-wrap sm:flex-nowrap items-center gap-2 justify-center lg:justify-start w-full lg:w-auto overflow-x-auto scrollbar-hide pb-1 shrink-0">
+              <button onclick="downloadIEEEPdf()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] sm:text-xs py-1.5 px-3 rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-1.5 border border-blue-500/20 active:scale-95 focus:outline-none shrink-0" title="Descargar PDF IEEE">
+                <i class="fa-solid fa-file-pdf"></i> IEEE PDF
+              </button>
+              <button onclick="downloadUserManualPdf()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] sm:text-xs py-1.5 px-3 rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-1.5 border border-emerald-500/20 active:scale-95 focus:outline-none shrink-0" title="Descargar Manual de Usuario">
+                <i class="fa-solid fa-book-open"></i> Manual de Usuario
+              </button>
+              <button onclick="downloadEngineeringAnnexPdf()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold text-[11px] sm:text-xs py-1.5 px-3 rounded-lg shadow-sm hover:shadow-md transition-all flex items-center gap-1.5 border border-slate-600/20 active:scale-95 focus:outline-none shrink-0" title="Descargar Anexo de Ingeniería">
+                <i class="fa-solid fa-calculator"></i> Anexo de Ingeniería
+              </button>
+            </div>
+          </div>
+
+          <!-- Boceto Conceptual del Prototipo -->
+          <div class="mb-8 p-5 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-2xl transition-colors duration-300">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-l-4 border-emerald-500 pl-3">
+              <i class="fa-solid fa-drafting-compass text-emerald-500"></i> Diseño Físico y Boceto General del Prototipo
+            </h3>
+            <p class="leading-relaxed text-sm mb-6 text-slate-650 dark:text-slate-300">
+              El diseño físico del prototipo <strong>Hidro Helix #01</strong> integra la captación de agua mediante un tornillo de Arquímedes accionado eléctricamente, una columna de filtración tamiz de tres etapas y una cámara de luz germicida ultravioleta UV-C en un sistema de lazo cerrado a 12V DC. A continuación se presenta el boceto técnico de la estación de campo:
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-850 rounded-xl p-4 overflow-hidden shadow-inner flex justify-center items-center group">
+                <img src="assets/proyecto_sketch.jpg" class="max-w-full h-auto max-h-[300px] rounded-lg shadow-md transition-transform duration-300 group-hover:scale-[1.03]" alt="Boceto Técnico General del Prototipo" />
+              </div>
+              <div class="space-y-3 text-xs text-slate-600 dark:text-slate-400">
+                <p class="font-bold text-slate-800 dark:text-slate-200 text-sm">Componentes del Diagrama de Conjunto:</p>
+                <ul class="list-style-type-none space-y-2.5">
+                  <li class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-emerald-500 mt-0.5 shrink-0 text-[10px]"></i> <span><strong>A. Compartimento de Captación:</strong> Depósito base que almacena el agua cruda a potabilizar.</span></li>
+                  <li class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-emerald-500 mt-0.5 shrink-0 text-[10px]"></i> <span><strong>B. Tornillo Elevador:</strong> Canal inclinado a 35° con el eje helicoidal accionado por el motorreductor de 12V.</span></li>
+                  <li class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-emerald-500 mt-0.5 shrink-0 text-[10px]"></i> <span><strong>C. Filtro de Gravedad:</strong> Recipiente rectangular superior con capas de gravilla, malla y microfibra.</span></li>
+                  <li class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-emerald-500 mt-0.5 shrink-0 text-[10px]"></i> <span><strong>D. Tanque de Desinfección:</strong> Compartimento de salida que alberga la lámpara UV-C y el flotador de nivel autodesconector de seguridad.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 1 -->
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-l-4 border-blue-500 pl-3">
+              <i class="fa-solid fa-water text-blue-500"></i> Descripción del Proceso Hidráulico y Elevación
+            </h3>
+            <p class="leading-relaxed">
+              El <strong>Tornillo de Arquímedes</strong> es un dispositivo mecánico clásico que consiste en una superficie helicoidal que gira alrededor de un eje cilíndrico inclinado. Permite la elevación de fluidos a baja altura de forma altamente eficiente, consumiendo sustancialmente menos energía instantánea que bombas sumergibles de succión tradicionales y tolerando impurezas, lodo o grava fina sin atascarse.
+            </p>
+            <p class="mt-3 leading-relaxed">
+              En el prototipo <strong>Hidro Helix</strong>, el tornillo eleva el agua cruda capturada en el primer depósito hacia el <strong>Filtro Tamiz</strong>. El goteo natural por gravedad atraviesa tres lechos filtrantes de densidad y material graduado:
+            </p>
+            <ul class="list-disc pl-6 mt-2 space-y-1">
+              <li><strong>Gravilla mona:</strong> Capa de filtrado grueso que retiene macropartículas suspendidas y sedimentos grandes.</li>
+              <li><strong>Malla industrial:</strong> Capa de filtrado medio que retiene sólidos intermedios y sirve como soporte estructural.</li>
+              <li><strong>Tela de polipropileno (microfibra):</strong> Capa de microfibra de polipropileno de alta densidad que actúa como barrera de filtración fina para atrapar partículas residuales muy pequeñas.</li>
+            </ul>
+
+            <!-- Mathematical analysis and drawings of Archimedes Screw -->
+            <div class="my-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+              <!-- Formulas Text -->
+              <div class="space-y-4">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wide">Modelamiento Matemático del Tornillo de Arquímedes</h4>
+                <p class="text-xs leading-relaxed">El caudal de agua elevado por el tornillo de Arquímedes está determinado por sus parámetros geométricos y operativos:</p>
+                <div class="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-xl font-mono text-xs text-slate-800 dark:text-slate-200">
+                  Q = n * V_p * &eta;_vol
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
+                  Donde: <br>
+                  - <strong>Q:</strong> Caudal de elevación teórico (m³/s o L/min). <br>
+                  - <strong>n:</strong> Velocidad angular de rotación (RPM). <br>
+                  - <strong>V_p:</strong> Volumen de agua atrapada en un paso de hélice (m³). <br>
+                  - <strong>&eta;_vol:</strong> Eficiencia volumétrica del tornillo (&sim;0.70 - 0.85, por holgura).
+                </p>
+                
+                <p class="text-xs leading-relaxed">La potencia hidráulica teórica requerida para elevar el agua a una altura vertical H se expresa como:</p>
+                <div class="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-xl font-mono text-xs text-slate-800 dark:text-slate-200">
+                  P_hidr = (ρ * g * Q * H) / &eta;_mec
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
+                  Donde: <br>
+                  - <strong>ρ:</strong> Densidad del agua (1000 kg/m³). <br>
+                  - <strong>g:</strong> Gravedad (9.81 m/s²). <br>
+                  - <strong>H:</strong> Altura neta vertical de elevación (m). <br>
+                  - <strong>&eta;_mec:</strong> Eficiencia mecánica del conjunto motor-tornillo (&sim;0.60 - 0.75).
+                </p>
+              </div>
+              
+              <!-- Archimedes Screw Diagram SVG -->
+              <div class="bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-2xl p-4 flex flex-col items-center shadow-inner">
+                <span class="text-[10px] uppercase font-bold text-slate-400 font-mono mb-2">Figura 1. Esquema del Tornillo de Arquímedes (β = 35°)</span>
+                <svg id="svg-screw-detail" viewBox="0 0 350 200" width="100%" class="max-h-[180px]">
+                  <!-- Groundline -->
+                  <line x1="10" y1="180" x2="340" y2="180" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+                  
+                  <!-- Archimedes screw body rotated at -35 deg -->
+                  <g transform="translate(60, 150) rotate(-35)">
+                    <!-- Outer cylinder casing -->
+                    <rect x="0" y="-25" width="220" height="50" rx="3" fill="none" stroke="#475569" stroke-width="2" />
+                    <rect x="0" y="-25" width="220" height="50" fill="rgba(71, 85, 105, 0.05)" />
+                    
+                    <!-- Central shaft -->
+                    <line x1="-15" y1="0" x2="235" y2="0" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+                    
+                    <!-- Screw threads (helices) -->
+                    <path d="M 10,-25 Q 15,-10 10,0 Q 5,10 10,25" stroke="#64748b" stroke-width="2.5" fill="none" />
+                    <path d="M 40,-25 Q 45,-10 40,0 Q 35,10 40,25" stroke="#64748b" stroke-width="2.5" fill="none" />
+                    <path d="M 70,-25 Q 75,-10 70,0 Q 65,10 70,25" stroke="#64748b" stroke-width="2.5" fill="none" />
+                    <path d="M 100,-25 Q 105,-10 100,0 Q 95,10 100,25" stroke="#64748b" stroke-width="2.5" fill="none" />
+                    <path d="M 130,-25 Q 135,-10 130,0 Q 125,10 130,25" stroke="#64748b" stroke-width="2.5" fill="none" />
+                    <path d="M 160,-25 Q 165,-10 160,0 Q 155,10 160,25" stroke="#64748b" stroke-width="2.5" fill="none" />
+                    <path d="M 190,-25 Q 195,-10 190,0 Q 185,10 190,25" stroke="#64748b" stroke-width="2.5" fill="none" />
+                    
+                    <!-- Water pockets -->
+                    <path d="M 10,20 Q 25,22 40,10 L 40,25 L 10,25 Z" fill="#38bdf8" fill-opacity="0.4" />
+                    <path d="M 70,20 Q 85,22 100,10 L 100,25 L 70,25 Z" fill="#38bdf8" fill-opacity="0.4" />
+                    <path d="M 130,20 Q 145,22 160,10 L 160,25 L 130,25 Z" fill="#38bdf8" fill-opacity="0.4" />
+                    
+                    <!-- Gear/motor connector -->
+                    <rect x="220" y="-12" width="10" height="24" fill="#d97706" />
+                  </g>
+                  
+                  <!-- Angle arc annotation -->
+                  <path d="M 100,180 A 40,40 0 0 0 130,150" fill="none" stroke="#eab308" stroke-width="1.5" />
+                  <text x="115" y="172" fill="#eab308" class="text-[9px] font-mono">β = 35°</text>
+                  
+                  <!-- Height Dimension H -->
+                  <line x1="280" y1="180" x2="280" y2="40" stroke="#0ea5e9" stroke-width="1" />
+                  <polygon points="280,40 277,46 283,46" fill="#0ea5e9" />
+                  <polygon points="280,180 277,174 283,174" fill="#0ea5e9" />
+                  <text x="290" y="115" fill="#0ea5e9" class="text-[9px] font-bold font-mono">H (Altura)</text>
+                  
+                  <!-- Labels -->
+                  <text x="35" y="105" fill="#38bdf8" class="text-[9px] font-bold font-mono">Agua Cruda</text>
+                  <text x="240" y="30" fill="#d97706" class="text-[9px] font-bold font-mono">Motor 12V</text>
+                  <line x1="240" y1="35" x2="225" y2="48" stroke="#d97706" stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Darcy's Law and Filter layers -->
+            <div class="my-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start border-t border-slate-100 dark:border-slate-800/40 pt-6">
+              <!-- Filter Diagram SVG -->
+              <div class="bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-2xl p-4 flex flex-col items-center shadow-inner">
+                <span class="text-[10px] uppercase font-bold text-slate-400 font-mono mb-2">Figura 2. Capas de Filtración Física (Filtro Tamiz)</span>
+                <svg id="svg-filter-detail" viewBox="0 0 350 200" width="100%" class="max-h-[180px]">
+                  <!-- Filter tank container -->
+                  <rect x="90" y="15" width="170" height="170" rx="4" fill="none" stroke="#475569" stroke-width="2" />
+                  <rect x="90" y="15" width="170" height="170" fill="rgba(71, 85, 105, 0.02)" />
+                  
+                  <!-- Gravilla mona layer -->
+                  <rect x="92" y="17" width="166" height="40" fill="#d97706" fill-opacity="0.12" />
+                  <text x="175" y="40" text-anchor="middle" fill="#b45309" class="text-[9px] font-bold">Capa 1: Gravilla Mona (Grueso)</text>
+                  <circle cx="105" cy="27" r="3" fill="#b45309" opacity="0.5" /><circle cx="120" cy="45" r="4" fill="#b45309" opacity="0.5" />
+                  <circle cx="150" cy="30" r="3.5" fill="#b45309" opacity="0.5" /><circle cx="210" cy="40" r="3" fill="#b45309" opacity="0.5" />
+                  <circle cx="240" cy="28" r="4" fill="#b45309" opacity="0.5" /><circle cx="180" cy="45" r="3.5" fill="#b45309" opacity="0.5" />
+                  
+                  <!-- Divider line 1 -->
+                  <line x1="90" y1="57" x2="260" y2="57" stroke="#475569" stroke-width="1" />
+                  
+                  <!-- Malla industrial layer -->
+                  <rect x="92" y="58" width="166" height="40" fill="#64748b" fill-opacity="0.12" />
+                  <text x="175" y="82" text-anchor="middle" fill="#475569" class="text-[9px] font-bold">Capa 2: Malla Industrial (Medio)</text>
+                  <!-- Crosshatch grid -->
+                  <line x1="92" y1="65" x2="258" y2="95" stroke="#475569" stroke-width="0.5" opacity="0.3" />
+                  <line x1="92" y1="80" x2="258" y2="110" stroke="#475569" stroke-width="0.5" opacity="0.3" />
+                  <line x1="120" y1="58" x2="200" y2="98" stroke="#475569" stroke-width="0.5" opacity="0.3" />
+                  <line x1="200" y1="58" x2="258" y2="87" stroke="#475569" stroke-width="0.5" opacity="0.3" />
+                  
+                  <!-- Divider line 2 -->
+                  <line x1="90" y1="98" x2="260" y2="98" stroke="#475569" stroke-width="1" />
+                  
+                  <!-- Tela de polipropileno layer -->
+                  <rect x="92" y="99" width="166" height="60" fill="#0ea5e9" fill-opacity="0.08" />
+                  <text x="175" y="132" text-anchor="middle" fill="#0284c7" class="text-[9px] font-bold">Capa 3: Tela Polipropileno (Fino)</text>
+                  <path d="M 95,110 Q 110,115 130,110 T 170,110 T 210,110 T 250,110" fill="none" stroke="#0ea5e9" stroke-width="0.5" opacity="0.4" />
+                  <path d="M 95,145 Q 110,150 130,145 T 170,145 T 210,145 T 250,145" fill="none" stroke="#0ea5e9" stroke-width="0.5" opacity="0.4" />
+                  
+                  <!-- Flow arrows -->
+                  <path d="M 175,2 L 175,12" fill="none" stroke="#0ea5e9" stroke-width="2" />
+                  <polygon points="175,12 172,8 178,8" fill="#0ea5e9" />
+                  
+                  <path d="M 175,183 L 175,195" fill="none" stroke="#3b82f6" stroke-width="2" />
+                  <polygon points="175,195 172,191 178,191" fill="#3b82f6" />
+                </svg>
+              </div>
+              
+              <!-- Darcy Text -->
+              <div class="space-y-4">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm uppercase tracking-wide">Física del Medio Poroso y Ley de Darcy</h4>
+                <p class="text-xs leading-relaxed">
+                  El flujo dinámico a través de los lechos filtrantes porosos de la columna se modela matemáticamente mediante la <strong>Ley de Darcy</strong>:
+                </p>
+                <div class="p-3 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-xl font-mono text-xs text-slate-800 dark:text-slate-200">
+                  Q = K * A * (&Delta;h / L)
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
+                  Donde: <br>
+                  - <strong>Q:</strong> Caudal del flujo de agua (m³/s). <br>
+                  - <strong>K:</strong> Conductividad hidráulica media del filtro (m/s). <br>
+                  - <strong>A:</strong> Área de la sección transversal del filtro (m²). <br>
+                  - <strong>&Delta;h:</strong> Pérdida de carga hidráulica (diferencia de nivel vertical). <br>
+                  - <strong>L:</strong> Espesor total del medio filtrante (L₁ + L₂ + L₃).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2 -->
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-l-4 border-purple-500 pl-3">
+              <i class="fa-solid fa-shield-virus text-purple-500"></i> Desinfección Biológica Germicida (UV-C)
+            </h3>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+              <div>
+                <p class="leading-relaxed">
+                  La última cámara del prototipo somete el agua filtrada a radiación <strong>Ultravioleta de onda corta (UV-C)</strong>. Esta luz electromagnética en la banda de 254 nm penetra la pared celular de microorganismos patógenos (bacterias, parásitos intestinales como Giardia y virus) alterando directamente su material genético (ADN/ARN). De esta forma, imposibilita su multiplicación y colonización, eliminando el riesgo biológico sin agregar cloro ni subproductos químicos dañinos.
+                </p>
+                <div class="mt-4 p-4 bg-purple-50/40 dark:bg-purple-950/10 border border-purple-100 dark:border-purple-900/30 rounded-2xl text-xs">
+                  <span class="font-bold text-purple-700 dark:text-purple-300 block uppercase font-mono tracking-wide mb-1">Espectro de Acción Germicida</span>
+                  <p>La máxima absorción del ADN/ARN microbiano ocurre cerca de los 260 nm. Las lámparas de mercurio de baja presión a 12V emiten radiación a 253.7 nm, lo que produce una fotodimerización de las bases de timina en la hélice de ADN, desactivando la capacidad reproductiva bacteriana.</p>
+                </div>
+              </div>
+              
+              <!-- UV-C Chamber SVG -->
+              <div class="bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-2xl p-4 flex flex-col items-center shadow-inner">
+                <span class="text-[10px] uppercase font-bold text-slate-400 font-mono mb-2">Figura 3. Corte de Cámara de Radiación UV-C</span>
+                <svg id="svg-uv-detail" viewBox="0 0 350 200" width="100%" class="max-h-[180px]">
+                  <!-- Water Chamber boundaries -->
+                  <rect x="40" y="40" width="270" height="120" rx="8" fill="none" stroke="#475569" stroke-width="2" />
+                  <rect x="40" y="40" width="270" height="120" fill="rgba(168, 85, 247, 0.04)" />
+                  
+                  <!-- Flow path background -->
+                  <path d="M 40,100 H 310" stroke="rgba(56, 189, 248, 0.15)" stroke-width="100" />
+                  
+                  <!-- UV Central Lamp Tube -->
+                  <rect x="30" y="90" width="290" height="20" rx="3" fill="#a855f7" fill-opacity="0.25" stroke="#a855f7" stroke-width="1" />
+                  <!-- UV Lamp core light -->
+                  <line x1="32" y1="100" x2="318" y2="100" stroke="#f3e8ff" stroke-width="4" stroke-linecap="round" class="animate-pulse" style="filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.75));" />
+                  
+                  <!-- Radial UV emission lines -->
+                  <line x1="70" y1="80" x2="70" y2="50" stroke="#a855f7" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+                  <line x1="140" y1="80" x2="140" y2="50" stroke="#a855f7" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+                  <line x1="210" y1="80" x2="210" y2="50" stroke="#a855f7" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+                  <line x1="280" y1="80" x2="280" y2="50" stroke="#a855f7" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+                  
+                  <line x1="70" y1="120" x2="70" y2="150" stroke="#a855f7" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+                  <line x1="140" y1="120" x2="140" y2="150" stroke="#a855f7" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+                  <line x1="210" y1="120" x2="210" y2="150" stroke="#a855f7" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+                  <line x1="280" y1="120" x2="280" y2="150" stroke="#a855f7" stroke-width="1" stroke-dasharray="2,2" opacity="0.6" />
+                  
+                  <!-- Bacteria -->
+                  <g transform="translate(60, 60)">
+                    <rect x="0" y="0" width="10" height="6" rx="3" fill="#ef4444" />
+                    <text x="12" y="6" fill="#ef4444" class="text-[5px] font-bold">Activo</text>
+                  </g>
+                  
+                  <g transform="translate(240, 60)">
+                    <rect x="0" y="0" width="10" height="6" rx="3" fill="#94a3b8" />
+                    <line x1="-2" y1="-2" x2="12" y2="8" stroke="#ef4444" stroke-width="1" />
+                    <text x="12" y="6" fill="#94a3b8" class="text-[5px] font-bold">Inactivo</text>
+                  </g>
+                  
+                  <!-- Flows -->
+                  <path d="M 10,75 L 30,75" fill="none" stroke="#38bdf8" stroke-width="2" />
+                  <polygon points="30,75 25,72 25,78" fill="#38bdf8" />
+                  
+                  <path d="M 320,125 L 340,125" fill="none" stroke="#3b82f6" stroke-width="2" />
+                  <polygon points="340,125 335,122 335,128" fill="#3b82f6" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3 -->
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2 border-l-4 border-amber-500 pl-3">
+              <i class="fa-solid fa-bolt text-amber-500"></i> Circuito Eléctrico y Lógica del Relé (Circuitos 1)
+            </h3>
+            <p class="leading-relaxed">
+              El circuito se ha concebido para operar bajo una arquitectura puramente análoga, eliminando la necesidad de microcontroladores complejos (como microchips programables) o amplificadores operacionales (Op-Amps) propensos a fallar en entornos húmedos si no se aíslan adecuadamente.
+            </p>
+            <p class="mt-3 leading-relaxed">
+              El principio de funcionamiento electromecánico reside en la conexión en cascada del sensor de nivel y el relevador de 12V:
+            </p>
+
+            <div class="my-6 p-5 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-xl transition-colors duration-300">
+              <h4 class="font-bold text-slate-900 dark:text-white mb-3 text-sm uppercase tracking-wide">
+                Lógica Electromecánica de Seguridad (Failsafe)
+              </h4>
+              <div class="space-y-3 text-sm">
+                <div class="flex items-start gap-2.5">
+                  <span class="bg-emerald-500 text-white rounded-full p-1 text-[8px] w-5 h-5 flex items-center justify-center font-bold">1</span>
+                  <p><strong>Nivel por debajo de la boya:</strong> El interruptor de flotador está cerrado. La corriente fluye por el sensor y alimenta directamente la bobina del relé y la lámpara UV-C. Al energizarse la bobina del relé, los contactos internos conmutan al terminal <strong>Normalmente Abierto (NO)</strong>, cerrando el circuito de potencia que hace funcionar el motorreductor del tornillo.</p>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <span class="bg-rose-500 text-white rounded-full p-1 text-[8px] w-5 h-5 flex items-center justify-center font-bold">2</span>
+                  <p><strong>Tanque lleno (Boya flotadora activa):</strong> Al subir el flotador por completo, el sensor se abre, cortando la alimentación a la lámpara UV-C y a la bobina del relé. Al desenergizarse la bobina, los contactos del relé retornan a su posición de reposo (NC libre). Como el motor está en el pin NO, el circuito se abre y el motor se detiene inmediatamente, evitando desbordamientos.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mathematical analysis -->
+            <h4 class="font-bold text-slate-900 dark:text-white mt-6 mb-2 text-sm uppercase tracking-wide">Cálculo de Consumo de Potencia del Prototipo</h4>
+            <p class="leading-relaxed">
+              El análisis eléctrico básico por ley de Ohm y potencia eléctrica determina:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+              <div class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-xl transition-colors duration-300">
+                <span class="text-[10px] uppercase font-bold text-slate-400">Motorreductor</span>
+                <p class="text-base font-bold text-slate-700 dark:text-slate-300">I = V / R_m = 0.25 A</p>
+                <p class="text-xs text-slate-500">P = V * I = 12V * 0.25A = 3.0 W</p>
+              </div>
+              <div class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-xl transition-colors duration-300">
+                <span class="text-[10px] uppercase font-bold text-slate-400">Lámpara UV-C</span>
+                <p class="text-base font-bold text-slate-700 dark:text-slate-300">I = P / V = 0.50 A</p>
+                <p class="text-xs text-slate-500">P = V * I = 12V * 0.5A = 6.0 W</p>
+              </div>
+              <div class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-xl transition-colors duration-300">
+                <span class="text-[10px] uppercase font-bold text-slate-400">Relé (Bobina)</span>
+                <p class="text-base font-bold text-slate-700 dark:text-slate-300">I = V / R_b = 0.08 A</p>
+                <p class="text-xs text-slate-500">P = V * I = 12V * 0.08A = 0.96 W</p>
+              </div>
+            </div>
+            
+            <div class="p-4 bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 rounded-xl mb-6 text-xs font-mono">
+              <p class="font-bold text-slate-800 dark:text-slate-200">Fórmulas de Ley de Ohm y Potencia Eléctrica aplicadas:</p>
+              <ul class="list-disc pl-5 mt-1.5 space-y-1 text-slate-600 dark:text-slate-400">
+                <li>Ley de Ohm: V = I * R  =&gt;  I = V / R</li>
+                <li>Potencia Eléctrica Activa: P = V * I  =&gt;  P = I² * R = V² / R</li>
+                <li>Corriente Total de Trabajo: I_tot = I_motor + I_uvc + I_rele = 0.25 A + 0.50 A + 0.08 A = 0.83 A</li>
+                <li>Potencia Eléctrica Total Consumida: P_tot = V_cc * I_tot = 12V * 0.83 A = 9.96 W</li>
+              </ul>
+            </div>
+
+            <p class="text-sm font-semibold text-[#2c1f1c] dark:text-emerald-300">
+              Corriente Total Máxima de Trabajo = 0.83 A | Potencia Activa de Operación = 9.96 Watts.
+            </p>
+
+            <!-- Análisis Hidráulico -->
+            <h4 class="font-bold text-slate-900 dark:text-white mt-6 mb-2 text-sm uppercase tracking-wide">Dimensionamiento Hidráulico y Ley de Pascal</h4>
+            <p class="leading-relaxed text-sm">
+              El prototipo físico se comporta hidrostática e hidrodinámicamente según principios de mecánica de fluidos bajo la disposición simétrica (todos los contenedores con base a nivel inferior y misma altura de 3.75 m / 150px):
+            </p>
+            <ul class="list-disc pl-6 mt-2 space-y-2 text-xs text-slate-600 dark:text-slate-400">
+              <li><strong>Efecto de Vasos Comunicantes (Ley de Pascal):</strong> Al estar la base del filtro tamiz conectada al tanque de desinfección UV-C mediante tuberías inferiores, los niveles tienden a igualarse en equilibrio estático. Dado que ambos tanques están a la misma altura, el nivel máximo del agua está físicamente acoplado a la cota superior común, previniendo desbordes. La presión hidrostática (P = ρ · g · h) se distribuye de manera uniforme a la misma cota vertical. En funcionamiento dinámico, la resistencia viscosa de la gravilla y la tela de microfibra genera una pérdida de carga (Δh), por lo que el agua en la columna del filtro se mantiene dinámicamente un poco más elevada para empujar el flujo.</li>
+              <li><strong>Tiempos de Llenado:</strong> Con un caudal nominal del tornillo helicoidal a 12V de Q ≈ 1.0 L/min y tanques de salida con volumen útil de 5 Litros, el tiempo necesario para alcanzar el límite de seguridad (90% = 4.5 L) es de t = 4.5 minutos (270 segundos), momento en el cual el sensor flotador corta la energía de la bobina del relé.</li>
+            </ul>
+          </div>
+
+          <!-- Section 4 -->
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2 border-l-4 border-emerald-500 pl-3">
+              <i class="fa-solid fa-leaf text-emerald-500"></i> Viabilidad en el Contexto Rural de Colombia
+            </h3>
+            <p class="leading-relaxed">
+              El prototipo <strong>Hidro Helix</strong> responde a una de las necesidades más críticas en las zonas agrícolas dispersas del país: el acceso a agua potable segura de forma económica, simple y robusta. 
+            </p>
+            <p class="mt-3 leading-relaxed">
+              Las principales ventajas operativas del prototipo en entornos de agricultura familiar y comunidades rurales colombianas incluyen:
+            </p>
+            <ul class="list-disc pl-6 mt-2 space-y-2">
+              <li><strong>Tolerancia a la Turbidez:</strong> En temporadas invernales en las cordilleras o el litoral, las corrientes fluviales arrastran gran cantidad de sedimentos y lodos. Mientras que las electrobombas convencionales sufren atascamientos y daños severos en sus hélices de alta velocidad, el tornillo helicoidal eleva fluidos con lodo grueso y partículas gruesas mecánicamente sin desgastarse.</li>
+              <li><strong>Autonomía Solar a 12V DC:</strong> Para las Zonas No Interconectadas (ZNI), el prototipo elimina la necesidad de red AC o costosos generadores de combustible fósil. Requiere un consumo tan bajo que puede energizarse con un panel solar de 50W y una batería de motocicleta.</li>
+              <li><strong>Mantenimiento Democrático:</strong> El control analógico sin microcontroladores ni programación digital permite que cualquier reparador con conocimientos eléctricos básicos (ferretería veredal) solucione fallas cambiando relés estándar, asegurando la continuidad del suministro de agua.</li>
+            </ul>
+          </div>
+
+          <!-- Section 5: Dimensionamiento Solar -->
+          <div class="border-t border-slate-100 dark:border-slate-800/40 pt-6">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-l-4 border-amber-500 pl-3">
+              <i class="fa-solid fa-solar-panel text-amber-500"></i> Dimensionamiento del Sistema de Alimentación Solar Off-Grid
+            </h3>
+            <p class="leading-relaxed text-sm">
+              Para asegurar que el prototipo <strong>Hidro Helix</strong> sea de utilidad en Zonas No Interconectadas (ZNI) de la geografía colombiana (por ejemplo, en fincas dispersas de La Guajira, Putumayo o el Chocó), se dimensionó matemáticamente un sistema de energía solar fotovoltaica autónomo a 12V DC.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4">
+              <!-- Solar Calculations Text -->
+              <div class="space-y-4 text-sm">
+                <p>El cálculo considera una operación continua de 8 horas diarias de la estación de potabilización:</p>
+                <div class="p-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-xl font-mono text-xs text-slate-800 dark:text-slate-200">
+                  <span class="text-amber-500 block font-bold mb-1">// Energía Diaria Requerida (Edia)</span>
+                  Edia = P_total * t_oper = 9.96 W * 8 h = 79.68 Wh/día
+                </div>
+                <div class="p-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-xl font-mono text-xs text-slate-800 dark:text-slate-200">
+                  <span class="text-amber-500 block font-bold mb-1">// Potencia del Panel Solar (P_panel)</span>
+                  P_panel = Edia / (HSP * &eta;_g) = 79.68 / (4.0 * 0.75) &sim; 26.56 W
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Donde se asume una radiación media andina de <strong>4.0 HSP</strong> (Horas Sol Pico) y un rendimiento del sistema de <strong>&eta;_g = 0.75</strong>. Comercialmete se adopta un panel de <strong>30W o 50W</strong>.
+                </p>
+              </div>
+              <div class="space-y-4 text-sm">
+                <p>Cálculo de la capacidad de almacenamiento de la batería para garantizar 2 días de autonomía nublados (Nd = 2) y descarga máxima del 50% (DOD = 0.5):</p>
+                <div class="p-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-xl font-mono text-xs text-slate-800 dark:text-slate-200">
+                  <span class="text-amber-500 block font-bold mb-1">// Capacidad de Batería (C_bat) en Ah</span>
+                  C_bat = (Edia * Nd) / (V_bat * DOD) = (79.68 * 2) / (12V * 0.5) &sim; 26.56 Ah
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Operando a una tensión nominal de <strong>12V DC</strong>, se selecciona una batería AGM de descarga profunda de <strong>12V / 30Ah</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 6: Especificaciones Mecánicas del Tornillo -->
+          <div class="border-t border-slate-100 dark:border-slate-800/40 pt-6">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-l-4 border-blue-500 pl-3">
+              <i class="fa-solid fa-gears text-blue-500"></i> Parámetros Mecánicos y Geométricos del Tornillo de Arquímedes
+            </h3>
+            <p class="leading-relaxed text-sm">
+              El tornillo helicoidal es la pieza móvil que determina la eficiencia de captación y transporte de agua. Las dimensiones físicas del conjunto elevador se detallan a continuación:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-4">
+              <div class="p-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-xl transition-colors duration-300">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Diámetro Exterior (D)</span>
+                <p class="text-lg font-bold text-slate-900 dark:text-white">100 mm</p>
+                <span class="text-[10px] text-slate-500 block mt-1">Cuerpo PVC Translúcido</span>
+              </div>
+              <div class="p-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-xl transition-colors duration-300">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Paso de Hélice (S)</span>
+                <p class="text-lg font-bold text-slate-900 dark:text-white">80 mm</p>
+                <span class="text-[10px] text-slate-500 block mt-1">Paso helicoidal axial</span>
+              </div>
+              <div class="p-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-xl transition-colors duration-300">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Longitud Total (L)</span>
+                <p class="text-lg font-bold text-slate-900 dark:text-white">600 mm</p>
+                <span class="text-[10px] text-slate-500 block mt-1">Largo útil de elevación</span>
+              </div>
+              <div class="p-4 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-xl transition-colors duration-300">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Velocidad Óptima (n)</span>
+                <p class="text-lg font-bold text-slate-900 dark:text-white">75 RPM</p>
+                <span class="text-[10px] text-slate-500 block mt-1">Torque eje: ~1.2 N·m</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed dark:text-slate-400 mt-2">
+              <strong>Nota sobre materiales:</strong> La hélice se fabrica mediante manufactura aditiva (impresión 3D) en plástico <strong>PETG o PLA</strong>, acoplándose concéntricamente a un eje metálico central de <strong>25 mm</strong> de diámetro.
+            </p>
+          </div>
+
+          <!-- Section 7: Conexionado Físico del Relé y Seguridad -->
+          <div class="border-t border-slate-100 dark:border-slate-800/40 pt-6">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-l-4 border-rose-500 pl-3">
+              <i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Bloque de Seguridad y Conexionado Físico del Relé
+            </h3>
+            <p class="leading-relaxed text-sm">
+              El prototipo está dotado de un <strong>Safety Block</strong> analógico para proteger los devanados del motor de atascos mecánicos y cortocircuitos debido al agua:
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4 items-center">
+              <div>
+                <ul class="space-y-3 text-sm">
+                  <li>
+                    <strong class="text-rose-500"><i class="fa-solid fa-shield text-xs mr-1"></i> Fusible de Protección:</strong>
+                    Se intercala un fusible aéreo tipo bayoneta de <strong>2 A</strong> automotriz en serie con el polo positivo de 12V que va de la fuente al común (pin 30) del relé, garantizando el corte instantáneo ante sobrecargas.
+                  </li>
+                  <li>
+                    <strong class="text-slate-700 dark:text-slate-300"><i class="fa-solid fa-list-ol text-xs mr-1"></i> Distribución de Bornes en Relé SPDT:</strong>
+                    <ul class="list-disc pl-6 mt-1.5 space-y-1 text-xs text-slate-500 dark:text-slate-400">
+                      <li><strong>Pin 85 (Coil+):</strong> Entrada de bobina desde el sensor flotador NC.</li>
+                      <li><strong>Pin 86 (Coil-):</strong> Retorno de bobina conectado al negativo común (GND).</li>
+                      <li><strong>Pin 30 (COM):</strong> Entrada de potencia de 12V directa a través del fusible de 2A.</li>
+                      <li><strong>Pin 87 (NO):</strong> Salida de potencia para alimentar el polo positivo (+) del motor.</li>
+                      <li><strong>Pin 87a (NC):</strong> Libre / sin conexión (Lógica Failsafe activa ante cortes accidentales).</li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+              <!-- Relay ASCII/Graphic Box -->
+              <div class="p-5 bg-slate-950 text-slate-300 border border-slate-800 rounded-2xl font-mono text-[11px] shadow-inner">
+                <span class="text-rose-500 block font-bold mb-2">// MAPEO FÍSICO DE CONEXIONES EN RELÉ SPDT</span>
+                <pre class="leading-tight text-[10px]">
+[ +12V Fuente ] ───[ FUSIBLE 2A ] ─── Pin 30 (COM)
+                                         │
+[ Sensor Flotador ] ────────────────── Pin 85 (COIL+)
+                                         │
+[ Negativo / GND ] ─────────────────── Pin 86 (COIL-)
+                                         │
+[ Motorreductor (+) ] ──────────────── Pin 87 (NO)
+                                         │
+[ Pin Aislado / Libre ] ────────────── Pin 87a (NC)
+                </pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 8: Protocolo de Mantenimiento Preventivo -->
+          <div class="border-t border-slate-100 dark:border-slate-800/40 pt-6">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 border-l-4 border-emerald-500 pl-3">
+              <i class="fa-solid fa-screwdriver-wrench text-emerald-500"></i> Protocolo de Operación y Mantenimiento Preventivo
+            </h3>
+            <p class="leading-relaxed text-sm">
+              Para garantizar que el prototipo opere sin interrupciones en áreas agrícolas de difícil acceso, se han definido rutinas de mantenimiento simples de realizar por la misma comunidad:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+              <div class="p-5 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-2xl">
+                <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm flex items-center gap-2">
+                  <span class="p-1.5 bg-blue-100 dark:bg-blue-950 text-blue-600 rounded-lg text-xs"><i class="fa-solid fa-rotate-left"></i></span> Retrolavado del Filtro (Frecuencia: 30 Días)
+                </h4>
+                <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  Consiste en inyectar agua purificada en sentido inverso (de abajo hacia arriba) a través del compartimento del filtro. Este retroflujo arrastra y expulsa los sedimentos finos acumulados en la tela de microfibra de polipropileno y en el lecho de gravilla mona, restituyendo la conductividad hidráulica del medio poroso sin necesidad de comprar repuestos.
+                </p>
+              </div>
+              <div class="p-5 bg-slate-50 dark:bg-slate-950/60 border border-slate-100 dark:border-slate-900 rounded-2xl">
+                <h4 class="font-bold text-slate-900 dark:text-white mb-2 text-sm flex items-center gap-2">
+                  <span class="p-1.5 bg-purple-100 dark:bg-purple-950 text-purple-600 rounded-lg text-xs"><i class="fa-solid fa-wand-magic-sparkles"></i></span> Limpieza del Tubo de Cuarzo (Frecuencia: 30 Días)
+                </h4>
+                <p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                  Con el sistema desenergizado, se extrae la camisa de cuarzo transparente de la lámpara UV-C y se limpia suavemente con un paño embebido en alcohol isopropílico o vinagre blanco diluido. Esto retira el biofilme formado por el agua y evita la acumulación de sarro y de sales minerales que bloquean la luz ultravioleta, asegurando una desinfección biológica al 100%.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+            <!-- TAB 4: MEMBERS -->
+    <div id="tab-members" data-tab-content class="hidden animate-fade-in">
+      
+      <!-- Custom Styles for Members Tab -->
+      <style>
+        .member-card-glow-1:hover {
+          box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.15);
+        }
+        .member-card-glow-2:hover {
+          box-shadow: 0 20px 40px -15px rgba(245, 158, 11, 0.15);
+        }
+        .mesh-bg-light {
+          background: radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 40%);
+        }
+      </style>
+
+      <div class="mesh-bg-light bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 sm:p-12 shadow-sm transition-colors duration-300 relative overflow-hidden">
+        
+        <!-- Subtle modern geometric background patterns -->
+        <div class="absolute inset-0 opacity-30 pointer-events-none">
+          <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+          <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+        </div>
+
+        <!-- MAIN TITLE SECTION -->
+        <div class="relative z-10 mb-12 text-center max-w-2xl mx-auto">
+          <span class="bg-gradient-to-r from-emerald-500/10 to-teal-500/10 text-emerald-750 dark:text-emerald-300 dark:from-emerald-500/20 dark:to-teal-500/20 border border-emerald-500/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 mb-4">
+            <i class="fa-solid fa-users text-xs"></i> Equipo de Innovaci&oacute;n
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#2c1f1c] dark:text-white tracking-tight">
+            Autores de la Investigaci&oacute;n
+          </h2>
+          <p class="mt-4 text-slate-500 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+            Estudiantes de la **Universidad Distrital Francisco Jos&eacute; de Caldas** adscritos al programa de **Tecnolog&iacute;a en Electr&oacute;nica An&aacute;loga por Ciclos Proped&eacute;uticos**.
+          </p>
+        </div>
+
+        <!-- MEMBERS CONTAINER (MODERN CLEAN STYLING) -->
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          
+          <!-- MEMBER 1: ANTUAN HERRERA -->
+          <div class="member-card-glow-1 bg-slate-50/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/80 rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 shadow-sm group">
+            <div>
+              <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left">
+                <!-- Profile Image with elegant glowing ring -->
+                <div class="relative shrink-0">
+                  <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-500 opacity-30 group-hover:opacity-100 blur-sm transition-all duration-500"></div>
+                  <div class="relative w-32 h-32 rounded-[22px] overflow-hidden border-2 border-white dark:border-slate-800 bg-slate-100 p-0.5">
+                    <img src="assets/portrait_antuan.jpg" alt="Antuan Herrera Barbosa" class="w-full h-full object-cover rounded-[20px] transform group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                </div>
+
+                <!-- Biography Details -->
+                <div class="flex-1">
+                  <div class="flex flex-wrap gap-2 justify-center sm:justify-start mb-3">
+                    <span class="bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 px-2.5 py-0.5 rounded-full text-[10px] font-semibold font-mono">C&oacute;d. 20251673035</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-slate-850 dark:text-white leading-tight transition-colors group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+                    Antuan Herrera Barbosa
+                  </h3>
+                  <span class="block text-[10px] text-slate-400 dark:text-slate-500 font-semibold mt-1">UNIVERSIDAD DISTRITAL F.J.C.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elegant Quote Section -->
+            <div class="mt-8 bg-emerald-500/[0.03] border-l-2 border-emerald-500/40 pl-4 py-1 text-slate-600 dark:text-slate-350 italic text-xs leading-normal">
+              "La ingenier&iacute;a no solo construye circuitos, construye soluciones reales para transformar la vida de quienes m&aacute;s lo necesitan en el campo colombiano."
+            </div>
+          </div>
+
+          <!-- MEMBER 2: SANTIAGO GOMEZ -->
+          <div class="member-card-glow-2 bg-slate-50/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200/60 dark:border-slate-800/80 rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 shadow-sm group">
+            <div>
+              <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left">
+                <!-- Profile Image with elegant glowing ring -->
+                <div class="relative shrink-0">
+                  <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-amber-500 to-orange-500 opacity-30 group-hover:opacity-100 blur-sm transition-all duration-500"></div>
+                  <div class="relative w-32 h-32 rounded-[22px] overflow-hidden border-2 border-white dark:border-slate-800 bg-slate-100 p-0.5">
+                    <img src="assets/portrait_santiago.jpg" alt="Elkin Santiago G&oacute;mez Mart&iacute;nez" class="w-full h-full object-cover rounded-[20px] transform group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                </div>
+
+                <!-- Biography Details -->
+                <div class="flex-1">
+                  <div class="flex flex-wrap gap-2 justify-center sm:justify-start mb-3">
+                    <span class="bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 px-2.5 py-0.5 rounded-full text-[10px] font-semibold font-mono">C&oacute;d. 20241673057</span>
+                  </div>
+                  <h3 class="text-2xl font-bold text-slate-850 dark:text-white leading-tight transition-colors group-hover:text-amber-600 dark:group-hover:text-amber-400">
+                    Elkin Santiago G&oacute;mez Mart&iacute;nez
+                  </h3>
+                  <span class="block text-[10px] text-slate-400 dark:text-slate-500 font-semibold mt-1">UNIVERSIDAD DISTRITAL F.J.C.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elegant Quote Section -->
+            <div class="mt-8 bg-amber-500/[0.03] border-l-2 border-amber-500/40 pl-4 py-1 text-slate-600 dark:text-slate-350 italic text-xs leading-normal">
+              "Potabilizar agua mediante energ&iacute;a limpia y control an&aacute;logo demuestra que la sencillez t&eacute;cnica es la mayor sofisticaci&oacute;n en la innovaci&oacute;n comunitaria rural."
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div></main>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md py-8 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          © 2026 Universidad Distrital Francisco José de Caldas. Facultad de Ingeniería.
+        </p>
+        <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-1">
+          Proyecto modular de circuitos analógicos y potabilización sustentable.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <span>Asignatura: Circuitos 1</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></span>
+        <span>Docente: Kristel Novoa</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Simulation & Controller JavaScript -->
+  <script src="js/simulation.js"></script>
+  <script src="js/app.js"></script>
+  
+  <!-- Add interactive hotspots click binding -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Connect SVG element clicks directly to simulation interactions
+      const svgWaterInlet = document.getElementById('svg-water-inlet');
+      const svgWaterOutlet = document.getElementById('svg-water-outlet');
+      
+      const btnRefill = document.getElementById('btn-refill-source');
+      const btnDrain = document.getElementById('btn-drain-outlet');
+      
+      if (svgWaterInlet && btnRefill) {
+        svgWaterInlet.addEventListener('click', () => {
+          btnRefill.click();
+          // Visual feedback pulse
+          svgWaterInlet.classList.add('opacity-95');
+          setTimeout(() => svgWaterInlet.classList.remove('opacity-95'), 200);
+        });
+      }
+      
+      if (svgWaterOutlet && btnDrain) {
+        svgWaterOutlet.addEventListener('click', () => {
+          btnDrain.click();
+          // Visual feedback pulse
+          svgWaterOutlet.classList.add('opacity-95');
+          setTimeout(() => svgWaterOutlet.classList.remove('opacity-95'), 200);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
